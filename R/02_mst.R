@@ -45,12 +45,14 @@ print(mst_edges)
 mst_graph <- graph_from_data_frame(mst_edges, directed = FALSE)
 V(mst_graph)$name <- colnames(dist_matrix)[as.numeric(V(mst_graph)$name)]
 
+set.seed(42)   # same communities and same layout at each run
 communities <- cluster_louvain(mst_graph)
 V(mst_graph)$community <- membership(communities)
+print(split(V(mst_graph)$name, V(mst_graph)$community))
 
-plot(mst_graph,
-     vertex.color = V(mst_graph)$community,
-     vertex.size = 10,
-     vertex.label.cex = 0.7,
-     edge.width = 2,
-     layout = layout_with_fr(mst_graph))
+mst_layout <- layout_with_kk(mst_graph)
+
+plot_network(mst_graph, "MST by asset class", asset_colors(V(mst_graph)$name), mst_layout, CLASS_COLORS)
+
+community_colors <- hcl.colors(max(V(mst_graph)$community), "Dark 3")[V(mst_graph)$community]
+plot_network(mst_graph, "MST by Louvain community", community_colors, mst_layout)

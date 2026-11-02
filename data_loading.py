@@ -17,6 +17,7 @@ def read_close(file):
 
 
 def load_prices():
+    
     """Return closing prices in USD: one column per asset, one row per date."""
     series = {}
     for file in sorted(FOLDER.glob("*_Daily.csv")):

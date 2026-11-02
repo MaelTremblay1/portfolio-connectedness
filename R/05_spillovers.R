@@ -60,7 +60,8 @@ assets <- results$assets
 
 irf_results <- IRF(results$Beta, results$H, HORIZON)
 fevd_results <- FEVD(irf_results, results$H)
-fevd_normalised <- fevd_results / sum(fevd_results)
+# each row sums to 1 at each date (Diebold-Yilmaz, Antonakakis)
+fevd_normalised <- array(apply(fevd_results, 3, function(m) m / rowSums(m)), dim(fevd_results))
 vs_results <- VS(fevd_normalised)
 
 M <- dim(vs_results)[1]

@@ -44,8 +44,5 @@ print(g)
 
 ig <- graph_from_graphnel(g)
 
-plot(ig,
-     vertex.size = 20,
-     vertex.label.cex = 0.8,
-     vertex.color = "lightblue",
-     layout = layout_with_fr)
+set.seed(42)   # same layout at each run
+plot_network(ig, "PMFG by asset class", asset_colors(V(ig)$name), layout_with_kk(ig), CLASS_COLORS)

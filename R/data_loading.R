@@ -14,6 +14,43 @@ CURRENCIES <- c(
   FTSE100 = "GBP", SMI = "CHF"
 )
 
+# Asset class of each asset, used to color the network graphs
+ASSET_CLASSES <- list(
+  Equity = c("S&P_500", "DowJones", "Russell2000", "Nasdaq100Future", "CAC_40", "EuroStoxx50",
+             "DAX", "FTSE100", "IBEX35", "FTSEMIB", "AEX", "SMI"),
+  Bond = c("US2Y", "US5Y", "US10Y", "US30Y", "EurozoneGovBond", "GermanyGovBond"),
+  Currency = c("EuroFX", "BritishPound", "JapaneseYen", "SwissFranc", "CanadianDollar")
+)
+CLASS_COLORS <- c(Equity = "#2a78d6", Commodity = "#eb6834", Bond = "#1baf7a", Currency = "#eda100")
+
+asset_colors <- function(assets) {
+  classes <- rep("Commodity", length(assets))
+  for (class_name in names(ASSET_CLASSES)) {
+    classes[assets %in% ASSET_CLASSES[[class_name]]] <- class_name
+  }
+  CLASS_COLORS[classes]
+}
+
+plot_network <- function(graph, title, colors, layout, labels = NULL) {
+  plot(graph,
+       layout = layout,
+       vertex.color = colors,
+       vertex.frame.color = "white",
+       vertex.size = 4.5,
+       vertex.label.cex = 0.75,
+       vertex.label.color = "#0b0b0b",
+       vertex.label.dist = 1,
+       vertex.label.degree = -pi / 2,
+       edge.color = "#b5b4af",
+       edge.width = 1.5,
+       asp = 0,      # use the full width of the figure
+       margin = 0,
+       main = title)
+  if (!is.null(labels)) {
+    legend("bottomleft", legend = names(labels), col = labels, pch = 19, pt.cex = 1.5, bty = "n")
+  }
+}
+
 read_close <- function(path) {
   df <- read.csv(path, skip = 3, header = FALSE)
   colnames(df)[1:2] <- c("Date", "Close")
