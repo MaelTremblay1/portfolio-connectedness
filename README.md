@@ -4,20 +4,26 @@ Research project comparing long-only portfolio strategies built from the eigenve
 
 ## Where to start
 
-Open `analyse.ipynb`. It runs each strategy and compares the results, and its saved outputs can be read without running anything.
+Open `analysis.ipynb`. It runs each strategy and compares the results, and its saved outputs can be read without running anything.
 
 ## Project structure
 
 | File | Role |
 |---|---|
 | `data.py` | Downloads the prices from Yahoo Finance as CSV files |
-| `chargement.py` | Loads the CSV files into one table of USD closing prices |
-| `indicateurs.py` | Computes return, volatility, drawdown, Sharpe, Sortino, Calmar and effective number of assets |
-| `graphiques.py` | Plots the portfolio value curves |
+| `data_loading.py` | Loads the CSV files into one table of USD closing prices |
+| `metrics.py` | Computes return, volatility, drawdown, Sharpe, Sortino, Calmar and effective number of assets |
+| `plots.py` | Plots the portfolio value curves |
 | `strategies/same_weight.py` | Equal-weight benchmark, bought once and never rebalanced |
 | `strategies/eigen.py` | Daily rebalancing on the eigenvectors of the rolling correlation matrix |
-| `strategies/strategie_2a.py` | Weekly rebalancing: first eigenvector plus restricted Markowitz portfolios, allocated by a mean-variance optimiser |
-| `analyse.ipynb` | Runs the strategies and compares them |
+| `strategies/strategy_2a.py` | Weekly rebalancing: first eigenvector plus restricted Markowitz portfolios, allocated by a mean-variance optimiser |
+| `analysis.ipynb` | Runs the strategies and compares them |
+| `R/data_loading.R` | Loads the same USD prices in R |
+| `R/01_connectedness.R` | VAR, TVP-VAR and DCC-GARCH connectedness on all assets |
+| `R/02_mst.R` | Minimum spanning tree on all assets |
+| `R/03_pmfg.R` | Planar maximally filtered graph on all assets |
+| `R/04_tvp_var_sv.R` | TVP-VAR-SV on weekly realized variance of 5 selected assets (long run, large output) |
+| `R/05_spillovers.R` | IRF, FEVD and spillovers from the TVP-VAR-SV results |
 
 ## Running the project
 
@@ -28,7 +34,9 @@ pip install -r requirements.txt
 python data.py
 ```
 
-Then run `analyse.ipynb`. `data.py` downloads the last 5 years, so the results will differ slightly depending on the download date.
+Then run `analysis.ipynb`. `data.py` downloads the last 5 years, so the results will differ slightly depending on the download date.
+
+R scripts run from the project root, for example `source("R/03_pmfg.R")`. They need `dplyr`, `purrr`, `zoo`, `tseries`, `vars`, `ConnectednessApproach`, `igraph` and `bvarsv` from CRAN, and `graph` and `RBGL` from Bioconductor. `R/05_spillovers.R` reads the output of `R/04_tvp_var_sv.R`.
 
 ## Assets
 

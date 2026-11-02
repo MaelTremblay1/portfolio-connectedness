@@ -1,9 +1,9 @@
-def backtest_same_weight(prix, amount=100000, window=120):
-    """Achète le même montant de chaque actif à la première date, sans rééquilibrage.
+def backtest_same_weight(prices, amount=100000, window=120):
+    """Buy the same amount of each asset on the first date, with no rebalancing.
 
-    Renvoie la valeur du portefeuille et les montants par actif à chaque date.
+    Return the portfolio value and the amount held in each asset at each date.
     """
-    prix = prix.dropna().iloc[window:]
-    quantites = (amount / prix.shape[1]) / prix.iloc[0]
-    positions = prix * quantites
+    prices = prices.dropna().iloc[window:]
+    quantities = (amount / prices.shape[1]) / prices.iloc[0]
+    positions = prices * quantities
     return positions.sum(axis=1).rename("amount"), positions

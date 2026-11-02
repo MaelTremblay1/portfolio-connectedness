@@ -1,6 +1,6 @@
 import yfinance as yf
 import pandas as pd
-import os # 1. Importer le module pour gérer les fichiers
+import os # 1. Module used to handle files
 
 indices = {
     # Americas
@@ -18,47 +18,45 @@ indices = {
     'AEX': '^AEX',
     'SMI': '^SSMI'
 }
-#s&p500, CAC 40
-print("Téléchargement des données en cours...")
+print("Downloading data...")
 
-for nom, ticker in indices.items():
-    nom_fichier = f"{nom}_Daily.csv"
-    
-    # 2. Vérifier si le fichier existe déjà
-    if os.path.exists(nom_fichier):
-        print(f"Le fichier {nom_fichier} existe déjà. Passage au suivant.")
-        continue # Passe à l'itération suivante de la boucle
-    
-    # 3. Télécharger les données
+for name, ticker in indices.items():
+    file_name = f"{name}_Daily.csv"
+
+    # 2. Check whether the file already exists
+    if os.path.exists(file_name):
+        print(f"The file {file_name} already exists. Skipping.")
+        continue # Move on to the next iteration of the loop
+
+    # 3. Download the data
     data = yf.download(ticker, period="5y", progress=False)
-    
-    # 4. Vérifier que les données ont bien été téléchargées avant d'enregistrer
+
+    # 4. Check that the data was downloaded before saving it
     if not data.empty:
-        # On extrait la colonne Close et on sauvegarde ce DataFrame spécifique
-        data.to_csv(nom_fichier)
+        data.to_csv(file_name)
     else:
-        print(f"Impossible de récupérer les données pour {nom}.")
+        print(f"Could not retrieve the data for {name}.")
 
 
-# Taux de change des actifs qui ne sont pas en USD (1 unité de devise = x USD)
-# Dans un sous-dossier pour ne pas être chargés comme des actifs
-devises = ['EUR', 'GBP', 'CHF']
+# Exchange rates of the assets that are not priced in USD (1 unit of currency = x USD)
+# In a subfolder so they are not loaded as assets
+currencies = ['EUR', 'GBP', 'CHF']
 os.makedirs("FX", exist_ok=True)
 
-for devise in devises:
-    nom_fichier = os.path.join("FX", f"{devise}USD_Daily.csv")
+for currency in currencies:
+    file_name = os.path.join("FX", f"{currency}USD_Daily.csv")
 
-    if os.path.exists(nom_fichier):
-        print(f"Le fichier {nom_fichier} existe déjà. Passage au suivant.")
+    if os.path.exists(file_name):
+        print(f"The file {file_name} already exists. Skipping.")
         continue
 
-    # 6 ans pour couvrir tout l'historique des CSV déjà téléchargés
-    data = yf.download(f"{devise}USD=X", period="6y", progress=False)
+    # 6 years to cover the whole history of the CSV files already downloaded
+    data = yf.download(f"{currency}USD=X", period="6y", progress=False)
 
     if not data.empty:
-        data.to_csv(nom_fichier)
+        data.to_csv(file_name)
     else:
-        print(f"Impossible de récupérer les données pour {devise}.")
+        print(f"Could not retrieve the data for {currency}.")
 
 
 commodities = {
@@ -74,7 +72,7 @@ commodities = {
     'Silver': 'SI=F',
     'Platinum': 'PL=F',
     'Palladium': 'PA=F',
-    
+
     # Agriculture
     'Corn': 'ZC=F',
     'Wheat': 'ZW=F',
@@ -100,113 +98,111 @@ commodities = {
     'Aluminum': 'ALI=F'
 }
 
-print("Téléchargement des données en cours...")
+print("Downloading data...")
 
-for nom, ticker in commodities.items():
-    nom_fichier = f"{nom}_Daily.csv"
-    
-    # 2. Vérifier si le fichier existe déjà
-    if os.path.exists(nom_fichier):
-        print(f"Le fichier {nom_fichier} existe déjà. Passage au suivant.")
-        continue # Passe à l'itération suivante de la boucle
-    
-    # 3. Télécharger les données
+for name, ticker in commodities.items():
+    file_name = f"{name}_Daily.csv"
+
+    # 2. Check whether the file already exists
+    if os.path.exists(file_name):
+        print(f"The file {file_name} already exists. Skipping.")
+        continue # Move on to the next iteration of the loop
+
+    # 3. Download the data
     data = yf.download(ticker, period="5y", progress=False)
-    
-    # 4. Vérifier que les données ont bien été téléchargées avant d'enregistrer
+
+    # 4. Check that the data was downloaded before saving it
     if not data.empty:
-        # On extrait la colonne Close et on sauvegarde ce DataFrame spécifique
-        data.to_csv(nom_fichier)
+        data.to_csv(file_name)
     else:
-        print(f"Impossible de récupérer les données pour {nom}.")
+        print(f"Could not retrieve the data for {name}.")
 
 
-obligations_futures = {
+bonds_futures = {
     # US Treasury futures
     'US2Y': 'ZT=F',
     'US5Y': 'ZF=F',
     'US10Y': 'ZN=F',
     'US30Y': 'ZB=F',
 
-    # Obligations européennes : pas de futures sur Yahoo, donc ETF capitalisants (aucun dividende versé)
+    # European bonds: no futures on Yahoo, so accumulating ETFs (no dividends paid)
     'EurozoneGovBond': 'XGLE.DE',
     'GermanyGovBond': 'X03G.DE',
 
-    # Futures de devises
+    # Currency futures
     'EuroFX': '6E=F',
     'BritishPound': '6B=F',
     'JapaneseYen': '6J=F',
     'SwissFranc': '6S=F',
     'CanadianDollar': '6C=F',
 
-    # Futures sur indice
+    # Index future
     'Nasdaq100Future': 'NQ=F'
 }
 
-print("Téléchargement des données en cours...")
+print("Downloading data...")
 
-for nom, ticker in obligations_futures.items():
-    nom_fichier = f"{nom}_Daily.csv"
+for name, ticker in bonds_futures.items():
+    file_name = f"{name}_Daily.csv"
 
-    if os.path.exists(nom_fichier):
-        print(f"Le fichier {nom_fichier} existe déjà. Passage au suivant.")
+    if os.path.exists(file_name):
+        print(f"The file {file_name} already exists. Skipping.")
         continue
 
     data = yf.download(ticker, period="5y", progress=False)
 
     if not data.empty:
-        data.to_csv(nom_fichier)
+        data.to_csv(file_name)
     else:
-        print(f"Impossible de récupérer les données pour {nom}.")
+        print(f"Could not retrieve the data for {name}.")
 
 
 # ==============================================================================
-# À FAIRE SUR BLOOMBERG
-# Tickers écrits de mémoire : à vérifier sur le terminal.
+# TO DO ON BLOOMBERG
+# Tickers written from memory: to check on the terminal.
 # ==============================================================================
 #
-# AVANT
-#   - Demander à M. Luu de valider la liste, et s'il préfère les prix (PX_LAST)
-#     ou les versions avec dividendes. Appliquer le même choix partout.
-#     Attention : le DAX inclut déjà les dividendes.
-#   - Vérifier avec l'école l'accès au terminal et les quotas de téléchargement.
+# BEFORE
+#   - Ask Dr. Luu to validate the list, and whether prices (PX_LAST) or versions
+#     with dividends are preferred. Apply the same choice everywhere.
+#     Note: the DAX already includes dividends.
+#   - Check terminal access and download quotas with the school.
 #
-# SUR LE TERMINAL
-#   1. Ouvrir Excel avec le module Bloomberg (ou Python avec blpapi).
-#   2. Tester une formule avec l'assistant, par exemple :
+# ON THE TERMINAL
+#   1. Open Excel with the Bloomberg add-in (or Python with blpapi).
+#   2. Test a formula with the wizard, for example:
 #        =BDH("CAC Index","PX_LAST","01/01/2006","","FX=USD")
-#   3. Demander au support (touche HELP deux fois) :
-#        - si FX=USD convertit bien les indices européens en USD
-#        - comment obtenir des séries de futures ajustées au changement de contrat
-#   4. Télécharger le plus long historique possible : on peut couper ensuite.
-#   5. Enregistrer les données en CSV, sans remplir les jours fériés.
-#   6. Noter les tickers vides et la première date de chaque série.
+#   3. Ask the support desk (press HELP twice):
+#        - whether FX=USD correctly converts European indices to USD
+#        - how to get futures series adjusted for contract rolls
+#   4. Download the longest possible history: it can be cut later.
+#   5. Save the data as CSV, without filling holidays.
+#   6. Note the empty tickers and the first date of each series.
 #
 # TICKERS (50)
-#   Indices US (4)         : SPX Index, INDU Index, RTY Index, NDX Index
-#   Indices Europe (8)     : SX5E Index, CAC Index, DAX Index, UKX Index, IBEX Index,
-#                            FTSEMIB Index, AEX Index, SMI Index
-#   Énergie (5)            : CL1, CO1, NG1, HO1, XB1 Comdty
-#   Métaux (6)             : GC1, SI1, PL1, PA1, HG1, LA1 Comdty
-#   Agriculture (10)       : C 1, W 1, KW1, S 1, BO1, SM1, SB1, KC1, CT1, CC1 Comdty
-#   Bétail (3)             : LC1, FC1, LH1 Comdty
-#   Obligations US (4)     : TU1, FV1, TY1, US1 Comdty
-#   Obligations Europe (6) : DU1, OE1, RX1, OAT1, IK1, G 1 Comdty
-#   Devises (4)            : DXY Curncy, EURUSD Curncy, GBPUSD Curncy, JPYUSD Curncy
+#   US indices (4)      : SPX Index, INDU Index, RTY Index, NDX Index
+#   European indices (8): SX5E Index, CAC Index, DAX Index, UKX Index, IBEX Index,
+#                         FTSEMIB Index, AEX Index, SMI Index
+#   Energy (5)          : CL1, CO1, NG1, HO1, XB1 Comdty
+#   Metals (6)          : GC1, SI1, PL1, PA1, HG1, LA1 Comdty
+#   Agriculture (10)    : C 1, W 1, KW1, S 1, BO1, SM1, SB1, KC1, CT1, CC1 Comdty
+#   Livestock (3)       : LC1, FC1, LH1 Comdty
+#   US bonds (4)        : TU1, FV1, TY1, US1 Comdty
+#   European bonds (6)  : DU1, OE1, RX1, OAT1, IK1, G 1 Comdty
+#   Currencies (4)      : DXY Curncy, EURUSD Curncy, GBPUSD Curncy, JPYUSD Curncy
 #
-# PROMPT À ME RENVOYER APRÈS LE TÉLÉCHARGEMENT (compléter les [...]) :
+# AFTER THE DOWNLOAD, RECORD:
+#   Folder of the CSV files: [folder].
+#   Period downloaded: [start date] to [end date].
+#   Prices or dividends included: [PX_LAST / total return].
+#   USD conversion done by Bloomberg: [yes / no].
+#   Futures adjusted for contract rolls: [yes / no, method].
+#   Empty or replaced tickers: [list].
 #
-#   J'ai récupéré mes données Bloomberg. Les CSV sont dans [dossier].
-#   Période téléchargée : [date de début] à [date de fin].
-#   Prix ou dividendes inclus : [PX_LAST / total return].
-#   Conversion en USD faite par Bloomberg : [oui / non].
-#   Futures ajustés au changement de contrat : [oui / non, méthode].
-#   Tickers vides ou remplacés : [liste].
-#   Peux-tu :
-#   1. vérifier chaque CSV (première date, trous, variations extrêmes, prix négatifs
-#      comme le WTI en avril 2020) ;
-#   2. me proposer une période commune ;
-#   3. adapter le chargement dans portfolio_strategies.py à ce format ;
-#   4. relancer la stratégie 2a et les poids égaux, en comparant fenêtre glissante
-#      et fenêtre croissante ?
+# THEN:
+#   1. Check each CSV (first date, gaps, extreme moves, negative prices
+#      such as WTI in April 2020).
+#   2. Choose a common period.
+#   3. Adapt data_loading.py and R/data_loading.R to this format.
+#   4. Rerun strategy 2a and equal weights, comparing rolling and expanding windows.
 # ==============================================================================

@@ -2,18 +2,18 @@ import cvxpy as cp
 import numpy as np
 import pandas as pd
 
-from chargement import preparer_donnees
+from data_loading import prepare_data
 
 
-def eigen_t(mat_cor, date):
-    # valeurs et vecteurs propres de la corrélation, en ordre décroissant
-    eigen_values, eigen_vectors = np.linalg.eigh(mat_cor.loc[date])
-    return eigen_values[::-1], eigen_vectors[:, ::-1]
+def eigen_t(correlations, date):
+    # eigenvalues and eigenvectors of the correlation matrix, in decreasing order
+    eigenvalues, eigenvectors = np.linalg.eigh(correlations.loc[date])
+    return eigenvalues[::-1], eigenvectors[:, ::-1]
 
 
-def weight_t(eigen_vectors, i):
-    # portefeuille long-only le plus proche du vecteur propre i
-    v = eigen_vectors[:, i]
+def weight_t(eigenvectors, i):
+    # long-only portfolio closest to eigenvector i
+    v = eigenvectors[:, i]
     if v.sum() < 0:
         v = -v
     v = v / np.abs(v).sum()
@@ -24,40 +24,40 @@ def weight_t(eigen_vectors, i):
     return w.value
 
 
-def eigen_strategy(valeur, mat_cor, date, nb_eigen_values):
-    eigen_values, eigen_vectors = eigen_t(mat_cor, date)
-    lambdas = eigen_values[:nb_eigen_values]
-    proportions = lambdas / lambdas.sum()      # lambda_i / somme des lambda utilisés
+def eigen_strategy(value, correlations, date, nb_eigenvalues):
+    eigenvalues, eigenvectors = eigen_t(correlations, date)
+    lambdas = eigenvalues[:nb_eigenvalues]
+    proportions = lambdas / lambdas.sum()      # lambda_i / sum of the lambdas used
 
-    alloc = 0
-    for i in range(nb_eigen_values):
-        alloc = alloc + weight_t(eigen_vectors, i) * valeur * proportions[i]
-    return alloc
+    allocation = 0
+    for i in range(nb_eigenvalues):
+        allocation = allocation + weight_t(eigenvectors, i) * value * proportions[i]
+    return allocation
 
 
-def backtest_eigen(prix, nb_eigen_values, amount=100000, window=120):
-    """Rééquilibre chaque jour selon les vecteurs propres de la corrélation glissante.
+def backtest_eigen(prices, nb_eigenvalues, amount=100000, window=120):
+    """Rebalance every day using the eigenvectors of the rolling correlation matrix.
 
-    Renvoie la valeur du portefeuille et les montants par actif à chaque rééquilibrage.
+    Return the portfolio value and the amount in each asset at each rebalancing.
     """
-    prix, rendements, dates = preparer_donnees(prix, window)
-    mat_cor = rendements.rolling(window).corr()
-    prix_dates = prix.loc[dates].values
+    prices, returns, dates = prepare_data(prices, window)
+    correlations = returns.rolling(window).corr()
+    date_prices = prices.loc[dates].values
 
-    valeur = amount
-    valeurs = {dates[0]: amount}
+    value = amount
+    values = {dates[0]: amount}
     allocations = {}
 
     for t in range(len(dates) - 1):
-        # 1. répartition de la valeur actuelle du portefeuille
-        alloc = eigen_strategy(valeur, mat_cor, dates[t], nb_eigen_values)
-        allocations[dates[t]] = alloc
+        # 1. split the current portfolio value
+        allocation = eigen_strategy(value, correlations, dates[t], nb_eigenvalues)
+        allocations[dates[t]] = allocation
 
-        # 2. quantités achetées au prix de t, valorisées au prix de t+1
-        quantites = alloc / prix_dates[t]
-        valeur = float(quantites @ prix_dates[t + 1])
-        valeurs[dates[t + 1]] = valeur
+        # 2. buy quantities at the price of t, value them at the price of t+1
+        quantities = allocation / date_prices[t]
+        value = float(quantities @ date_prices[t + 1])
+        values[dates[t + 1]] = value
 
-    df_alloc = pd.DataFrame.from_dict(allocations, orient="index", columns=prix.columns)
-    df_alloc.index.name = "Date"
-    return pd.Series(valeurs, name="amount"), df_alloc
+    allocations = pd.DataFrame.from_dict(allocations, orient="index", columns=prices.columns)
+    allocations.index.name = "Date"
+    return pd.Series(values, name="amount"), allocations
