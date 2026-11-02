@@ -1,0 +1,15 @@
+# Données : se retéléchargent avec data.py
+*_Daily.csv
+FX/
+Exclus/
+
+# Résultats TVP-VAR : 2,4 Go, trop lourds pour GitHub
+TVP_VAR_SV/
+
+# Ancien fichier, à supprimer une fois la nouvelle organisation validée
+portfolio_strategies.py
+
+# Fichiers générés automatiquement
+__pycache__/
+.ipynb_checkpoints/
+.vscode/
