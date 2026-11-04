@@ -119,12 +119,6 @@ for name, ticker in commodities.items():
 
 
 bonds_futures = {
-    # US Treasury futures
-    'US2Y': 'ZT=F',
-    'US5Y': 'ZF=F',
-    'US10Y': 'ZN=F',
-    'US30Y': 'ZB=F',
-
     # European bonds: no futures on Yahoo, so accumulating ETFs (no dividends paid)
     'EurozoneGovBond': 'XGLE.DE',
     'GermanyGovBond': 'X03G.DE',

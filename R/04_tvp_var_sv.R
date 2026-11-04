@@ -4,7 +4,8 @@
 source("R/data_loading.R")
 library(bvarsv)
 
-ASSETS <- c("S&P_500", "EuroStoxx50", "Crude_Oil_Brent", "Gold", "US10Y")
+# Copper: hub of the MST and PMFG graphs (best average rank on degree and betweenness)
+ASSETS <- c("S&P_500", "EuroStoxx50", "Crude_Oil_Brent", "Gold", "Copper")
 TAU <- 50
 NREP <- 50000
 NBURN <- 5000
@@ -54,6 +55,9 @@ export_bv <- function(bv, export_folder) {
 }
 
 returns_daily <- compute_returns(load_prices())
+
+# a missing asset would silently give a column of zeros
+stopifnot(all(ASSETS %in% names(returns_daily)))
 
 RV_matrix <- RV_matrix_fn(returns_daily, ASSETS)
 print(dim(RV_matrix))   # 5 columns expected

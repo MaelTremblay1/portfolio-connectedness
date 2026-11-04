@@ -18,7 +18,7 @@ CURRENCIES <- c(
 ASSET_CLASSES <- list(
   Equity = c("S&P_500", "DowJones", "Russell2000", "Nasdaq100Future", "CAC_40", "EuroStoxx50",
              "DAX", "FTSE100", "IBEX35", "FTSEMIB", "AEX", "SMI"),
-  Bond = c("US2Y", "US5Y", "US10Y", "US30Y", "EurozoneGovBond", "GermanyGovBond"),
+  Bond = c("EurozoneGovBond", "GermanyGovBond"),
   Currency = c("EuroFX", "BritishPound", "JapaneseYen", "SwissFranc", "CanadianDollar")
 )
 CLASS_COLORS <- c(Equity = "#2a78d6", Commodity = "#eb6834", Bond = "#1baf7a", Currency = "#eda100")
