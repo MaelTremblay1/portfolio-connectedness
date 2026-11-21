@@ -13,8 +13,8 @@ Research project at ESILV, supervised by Dr. Duc Thi Luu. *Work in progress: the
 
 ### 1. Markets become more linked during crises
 
-![Total connectedness index, 2014-2026](figures/tci_long_history.png)
-<img width="1142" height="574" alt="image" src="https://github.com/user-attachments/assets/059d7bde-49cd-447a-869a-7c7397aa24d6" />
+<img width="1134" height="566" alt="image" src="https://github.com/user-attachments/assets/dba39803-1fea-4d5a-bb2d-8b3250b2ed8f" />
+
 
 
 **What the chart shows:** the line is the *total connectedness index* (TCI). It measures, each day, how much of the risk of an asset comes from the other assets, on a scale from 0 to 100%. A high value means that a shock on one market spreads to many others.
