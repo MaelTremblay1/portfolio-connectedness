@@ -26,7 +26,7 @@ Research project at ESILV, supervised by Dr. Duc Thi Luu. *Work in progress: the
 
 ### 2. Assets group naturally by type
 
-![Minimum spanning tree by asset class](figures/mst_asset_class.png)
+<img width="1116" height="542" alt="image" src="https://github.com/user-attachments/assets/94f2536a-bbfc-40e4-82d2-c1f5e559670b" />
 
 **What the chart shows:** each dot is an asset, coloured by type. Two assets are linked when their prices move together, and this map keeps only the strongest links (a *minimum spanning tree*).
 
