@@ -13,8 +13,8 @@ WINDOW <- 120            # days in each window, as in the betweenness strategy
 STEP   <- 5              # days between two windows
 OUTPUT <- file.path("results_networks", paste0(UNIVERSE, "_", substr(START, 1, 4)))
 
-# First trading day affected by each event
-EVENTS <- as.Date(c(WorldCom = "2002-07-22", Lehman = "2008-09-15", Covid = "2020-02-20",
+# First trading day affected by each event (Covid: first session after the surge of cases in Italy)
+EVENTS <- as.Date(c(WorldCom = "2002-07-22", Lehman = "2008-09-15", Covid = "2020-02-24",
                     FTX = "2022-11-11", SVB = "2023-03-10"))
 
 asset_class <- function(assets) names(CLASS_COLORS)[match(asset_colors(assets), CLASS_COLORS)]
@@ -148,8 +148,9 @@ event_links <- lapply(EVENTS, function(event) {
        after  = window_links(window_returns(first + WINDOW - 1, names(before)[-1])))
 })
 
-# Share of the ordinary dates with a smaller value: near 0 or 1, the event is unusual
-rank_in_history <- function(value, history) mean(history < value, na.rm = TRUE)
+# Share of the ordinary dates with a smaller value: near 0 or 1, the event is unusual.
+# Rounded, because two equal shares of links can differ at the 16th decimal
+rank_in_history <- function(value, history) mean(round(history, 10) < round(value, 10), na.rm = TRUE)
 
 event_table <- list()
 for (event in names(EVENTS)) {
