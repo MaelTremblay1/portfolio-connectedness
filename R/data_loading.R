@@ -38,8 +38,7 @@ asset_colors <- function(assets) {
   CLASS_COLORS[classes]
 }
 
-plot_network <- function(graph, title, colors, layout, labels = NULL,
-                         edge_color = "#b5b4af", edge_width = 1.5) {
+plot_network <- function(graph, title, colors, layout, labels = NULL, edge_width = 1.5) {
   plot(graph,
        layout = layout,
        vertex.color = colors,
@@ -50,7 +49,7 @@ plot_network <- function(graph, title, colors, layout, labels = NULL,
        vertex.label.family = "sans",
        vertex.label.dist = 1,
        vertex.label.degree = -pi / 2,
-       edge.color = edge_color,
+       edge.color = "#b5b4af",
        edge.width = edge_width,
        asp = 0,      # use the full width of the figure
        margin = 0,

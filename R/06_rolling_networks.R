@@ -217,7 +217,7 @@ plot_measure("same_class", "Share of links inside the same asset class")
 dev.off()
 
 # Networks before, during and after an event. Each asset keeps the same place in the three graphs.
-# A thick link is a strong correlation, a dark link did not exist in the period just before.
+# A thick link is a strong correlation.
 plot_event <- function(event, type) {
   networks <- lapply(event_links[[event]], function(l) l[l$network == type, ])
   assets <- sort(unique(c(networks$before$from, networks$before$to)))
@@ -233,19 +233,11 @@ plot_event <- function(event, type) {
   for (period in PERIODS) {
     links <- networks[[period]]
     graph <- graph_from_data_frame(links[, c("from", "to")], directed = FALSE, vertices = assets)
-    is_new <- rep(FALSE, nrow(links))
-    if (period != "before") {
-      is_new <- !link_names(links) %in% link_names(networks[[match(period, PERIODS) - 1]])
-    }
     dates <- format(range(event_windows[[event]][[period]]$Date), "%d/%m/%Y")
     title <- sprintf("%s %s %s\n%s - %s, mean distance %.2f", type, period, event, dates[1], dates[2],
                      mean(links$distance))
     plot_network(graph, title, asset_colors(assets), places, if (period == "before") classes,
-                 edge_color = ifelse(is_new, "#3a3936", "#c9c8c3"),
                  edge_width = 0.5 + 4 * pmax(1 - links$distance^2 / 2, 0))
-    if (period != "before") {
-      legend("bottomleft", legend = c("new link", "link kept"), col = c("#3a3936", "#c9c8c3"), lwd = 4, bty = "n")
-    }
   }
   dev.off()
 }
