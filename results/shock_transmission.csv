@@ -1,0 +1,34 @@
+event,measure,before,after,change,p_value
+Lehman,US banks,-4.4577,13.2718,17.7295,0.0363
+Lehman,US stocks,11.471,8.1681,-3.3029,0.6925
+Lehman,Foreign stocks,-4.2574,29.0049,33.2624,0.0312
+Lehman,European bank,-0.276,4.7656,5.0416,0.4453
+Lehman,Corporate bonds,-3.4988,14.4386,17.9375,0.0176
+Lehman,US Treasuries,-0.338,-13.3614,-13.0235,0.0181
+Lehman,Precious metals,7.6032,-21.872,-29.4752,0.0
+Lehman,Copper and gas,-6.2954,-10.8264,-4.531,0.3994
+Lehman,Agriculture,-0.7501,-5.1988,-4.4487,0.3893
+Lehman,Currencies,0.7994,-18.3903,-19.1897,0.0
+Lehman,TCI,36.9433,56.0087,19.0654,0.0
+SVB,US banks,0.5025,-0.0529,-0.5554,0.9218
+SVB,US stocks,-9.8527,-13.088,-3.2352,0.6983
+SVB,Foreign stocks,13.9268,32.1825,18.2556,0.1196
+SVB,European bank,-7.6754,-12.3738,-4.6984,0.4798
+SVB,Corporate bonds,22.398,17.9074,-4.4907,0.406
+SVB,US Treasuries,11.4196,16.0764,4.6568,0.4027
+SVB,Precious metals,-7.6276,-11.5026,-3.875,0.3809
+SVB,Copper and gas,-16.7576,-17.2134,-0.4558,0.9052
+SVB,Agriculture,-6.988,-12.8778,-5.8898,0.2695
+SVB,Currencies,0.6545,0.9421,0.2877,0.9649
+SVB,TCI,43.451,43.7432,0.2923,0.895
+Covid,US banks,25.7563,48.5808,22.8246,0.016
+Covid,US stocks,36.0141,39.7313,3.7171,0.6578
+Covid,Foreign stocks,61.1319,74.9964,13.8645,0.1941
+Covid,European bank,-26.9116,-0.4605,26.4511,0.0
+Covid,Corporate bonds,-6.5516,5.3672,11.9188,0.0533
+Covid,US Treasuries,-10.2815,-35.3015,-25.02,0.0
+Covid,Precious metals,-8.4216,-25.6333,-17.2117,0.0
+Covid,Copper and gas,-15.7547,-37.3058,-21.5511,0.0187
+Covid,Agriculture,-18.8362,-28.3544,-9.5182,0.087
+Covid,Currencies,-36.1451,-41.6203,-5.4752,0.2431
+Covid,TCI,49.0514,61.1361,12.0847,0.0
