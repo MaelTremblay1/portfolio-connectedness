@@ -5,9 +5,10 @@ import pandas as pd
 from data_loading import prepare_data
 
 
-def eigen_from_cov(sigma):
-    # decomposition of the covariance matrix, eigenvalues in decreasing order
-    values, vectors = np.linalg.eigh(sigma)
+def eigen_from_corr(correlation):
+    # decomposition of the correlation matrix, eigenvalues in decreasing order
+    # (same matrix as strategies/eigen.py)
+    values, vectors = np.linalg.eigh(correlation)
     return values[::-1], vectors[:, ::-1]
 
 
@@ -59,8 +60,8 @@ def window_t(returns, date, window, window_type):
 
 def eigen_portfolios(data_window, nb_eigenvalues, risk_aversion, floor):
     mu = data_window.mean().values * 252
-    sigma = data_window.cov().values * 252
-    _, vectors = eigen_from_cov(sigma)
+    sigma = data_window.cov().values * 252      # still used by the Markowitz step
+    _, vectors = eigen_from_corr(data_window.corr().values)
 
     portfolios = []
     for i in range(nb_eigenvalues):
@@ -85,7 +86,7 @@ def eigenvalue_weights(portfolios, data_window, risk_aversion):
     return markowitz(mu, sigma, risk_aversion)
 
 
-def backtest_2a(prices, nb_eigenvalues=5, risk_aversion=10, rebalancing_step=5, floor=0.01,
+def backtest_eigen_markowitz(prices, nb_eigenvalues=5, risk_aversion=10, rebalancing_step=5, floor=0.01,
                 window_type="expanding", amount=100000, window=120):
     """Split the money between eigenvalue 1 and one restricted Markowitz portfolio per other eigenvalue.
 

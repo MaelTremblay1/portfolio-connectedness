@@ -9,6 +9,14 @@ The strategy changes with the market regime. For now there are two regimes:
 Open decisions
 --------------
 1. How to detect the regime at each date.
+use the TCI de diebold yilmaz
+use NET of my code R to compute this two index I can use TVP VAR SV but not enough asset or I can use TVP VAR
+use the anormal volume of our portfolio or on the order book
+we can use the credit spread to see that if it rises we can say that we are in a stress regime
+we have to find the safe haven to see that if this asset receive a lot of volume or their NET increase; can be a signal of change regime
+maybe we can use the covariance matrix of the DCC GARCH to see if the variance go up
+Decision: the DCC GARCH could detect a regime change, but it is too heavy to compute.
+We prefer the TVP VAR to get the TCI and the NET: it is recursive, so one run gives every date.
 2. Which strategy to use in the calm regime.
 3. Which strategy to use in the stress regime.
 
@@ -23,10 +31,11 @@ Fees are unknown and vary between banks, so they stay as a symbol in the results
 - fixed fee: number of trades x fee
 traded_amount() must be computed for every strategy so they can be compared.
 """
+
 import pandas as pd
 
 from data_loading import prepare_data
-from strategies.strategy_2a import window_t
+from strategies.eigen_markowitz import window_t
 
 CALM = "calm"
 STRESS = "stress"

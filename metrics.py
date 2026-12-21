@@ -61,3 +61,5 @@ def compute_metrics(value, name, weights, risk_free_rate=0.0):
         "Max drawdown": drawdown.min(),
         "Effective assets": effective_assets,
     }
+
+# max gains 

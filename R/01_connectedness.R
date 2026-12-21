@@ -1,5 +1,23 @@
 # Connectedness of all assets: VAR, TVP-VAR and DCC-GARCH.
+invisible(r"---(how to save my data.
+saveRDS(dca_tvpvar, "results_tvpvar.rds")
+to verify my save : 
+test <- readRDS("results_tvpvar.rds")
+identical(test$TABLE, dca_tvpvar$TABLE)   # doit afficher TRUE
 
+to reuse my result without compute again my data :
+library(ConnectednessApproach)
+dca_tvpvar <- readRDS("results_tvpvar.rds")
+
+print(dca_tvpvar$TABLE)
+PlotTCI(dca_tvpvar)
+
+
+
+
+
+
+)---")
 source("R/data_loading.R")
 library(tseries)
 library(vars)
@@ -17,6 +35,8 @@ data_zoo <- zoo(returns %>% dplyr::select(-Date), order.by = returns$Date)
 lag_select <- VARselect(data_zoo, lag.max = 10, type = "const")
 print(lag_select$selection)
 optimal_lag <- lag_select$selection[["AIC(n)"]]
+print(optimal_lag)
+
 
 dca_var <- ConnectednessApproach(data_zoo,
                                  model = "VAR",
@@ -27,7 +47,7 @@ dca_var <- ConnectednessApproach(data_zoo,
 dca_tvpvar <- ConnectednessApproach(data_zoo,
                                     model = "TVP-VAR",
                                     connectedness = "Time",
-                                    nlag = optimal_lag,
+                                    nlag = 1,
                                     nfore = 10)
 
 dca_dcc_garch <- ConnectednessApproach(data_zoo,

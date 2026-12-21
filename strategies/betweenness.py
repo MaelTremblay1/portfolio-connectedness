@@ -3,7 +3,7 @@ import numpy as np
 import pandas as pd
 
 from data_loading import prepare_data
-from strategies.strategy_2a import window_t
+from strategies.eigen_markowitz import window_t
 
 
 def mst_betweenness(data_window):
