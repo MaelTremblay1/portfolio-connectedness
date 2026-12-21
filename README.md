@@ -87,6 +87,8 @@ Both notebooks keep their outputs, so they can be read on GitHub without running
 - `analysis.ipynb`: portfolio strategies and their comparison (Python)
 - `analysis_R.ipynb`: connectedness and networks (R)
 
+The strategies tested from 2002, with assets that enter over time, are in [results/growing_universe.md](results/growing_universe.md).
+
 ### Project structure
 
 | File | Role |

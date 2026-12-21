@@ -1,0 +1,8 @@
+,Annualized return,Annualized volatility,Sharpe,Sortino,Calmar,Max drawdown,Effective assets
+Equal weights (weekly),0.1157,0.1196,0.9765,1.3837,0.3261,-0.3548,44.7669
+Betweenness (exclude 20%),0.1185,0.1209,0.9883,1.3959,0.3446,-0.3439,36.0187
+Eigenvectors (1),0.104,0.1566,0.7109,0.9977,0.2445,-0.4251,31.3757
+Markowitz (lambda = 10),0.1065,0.1014,1.0506,1.4947,0.3922,-0.2715,6.4694
+Markowitz (lambda = 20),0.0669,0.0568,1.1695,1.6712,0.4268,-0.1567,3.4879
+Eigen-Markowitz (lambda = 10),0.0947,0.0926,1.0253,1.4586,0.337,-0.281,7.3053
+Eigen-Markowitz (lambda = 20),0.0605,0.0541,1.113,1.5889,0.3565,-0.1696,4.1305
