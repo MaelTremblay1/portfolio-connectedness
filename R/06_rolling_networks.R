@@ -138,15 +138,21 @@ write.csv(measures, file.path(OUTPUT, "measures.csv"), row.names = FALSE)
 write.csv(centralities, file.path(OUTPUT, "centralities.csv"), row.names = FALSE)
 
 
-# 2. Before and after each event: two windows of 120 days with no day in common.
-# The "after" window is only known 120 days later: this part describes, it is not a trading signal.
-event_links <- lapply(EVENTS, function(event) {
+# 2. Before, during and after each event: three windows of 120 days with no day in common.
+# "during" starts on the day of the event. For Lehman it stops in March 2009, at the bottom of the
+# stock market, and for Covid in August 2020, when the S&P 500 is back to its level before the crash.
+# These windows use later data: this part describes, it is not a trading signal.
+PERIODS <- c("before", "during", "after")
+
+event_windows <- lapply(EVENTS, function(event) {
   first <- which(returns$Date >= event)[1]
   before <- window_returns(first - 1)
-  # same assets before and after
-  list(before = window_links(before),
-       after  = window_links(window_returns(first + WINDOW - 1, names(before)[-1])))
+  assets <- names(before)[-1]   # same assets in the three periods
+  list(before = before,
+       during = window_returns(first + WINDOW - 1, assets),
+       after  = window_returns(first + 2 * WINDOW - 1, assets))
 })
+event_links <- lapply(event_windows, function(windows) lapply(windows, window_links))
 
 # Share of the ordinary dates with a smaller value: near 0 or 1, the event is unusual.
 # Rounded, because two equal shares of links can differ at the 16th decimal
@@ -155,19 +161,26 @@ rank_in_history <- function(value, history) mean(round(history, 10) < round(valu
 event_table <- list()
 for (event in names(EVENTS)) {
   for (type in c("MST", "PMFG")) {
-    before <- event_links[[event]]$before %>% dplyr::filter(network == type)
-    after  <- event_links[[event]]$after %>% dplyr::filter(network == type)
+    networks <- lapply(event_links[[event]], function(l) l[l$network == type, ])
     history <- measures[measures$network == type, ]
-    event_table[[length(event_table) + 1]] <- data.frame(
-      event = event, network = type, assets = length(union(before$from, before$to)),
-      distance_before = mean(before$distance), distance_after = mean(after$distance),
-      change_rank = rank_in_history(mean(after$distance) - mean(before$distance), history$distance_change),
-      links_kept = survival(before, after),
-      links_kept_rank = rank_in_history(survival(before, after), history$survival_120),
-      same_class_before = network_measures(before)$same_class,
-      same_class_after = network_measures(after)$same_class,
-      most_linked_before = network_measures(before)$most_linked,
-      most_linked_after = network_measures(after)$most_linked)
+    for (period in PERIODS) {
+      current <- networks[[period]]
+      dates <- event_windows[[event]][[period]]$Date
+      row <- cbind(
+        data.frame(event = event, network = type, period = period, first_day = min(dates), last_day = max(dates),
+                   assets = ncol(event_windows[[event]][[period]]) - 1),
+        network_measures(current),
+        # comparison with the period just before, then with the period before the event
+        data.frame(change_rank = NA, links_kept = NA, links_kept_rank = NA, links_kept_from_before = NA))
+      if (period != "before") {
+        previous <- networks[[match(period, PERIODS) - 1]]
+        row$change_rank <- rank_in_history(mean(current$distance) - mean(previous$distance), history$distance_change)
+        row$links_kept <- survival(previous, current)
+        row$links_kept_rank <- rank_in_history(row$links_kept, history$survival_120)
+        row$links_kept_from_before <- survival(networks$before, current)
+      }
+      event_table[[length(event_table) + 1]] <- row
+    }
   }
 }
 event_table <- do.call(rbind, event_table)
@@ -203,17 +216,36 @@ plot_measure("survival_120", "Share of links kept since the previous separate wi
 plot_measure("same_class", "Share of links inside the same asset class")
 dev.off()
 
-# Networks before and after an event
+# Networks before, during and after an event. Each asset keeps the same place in the three graphs.
+# A thick link is a strong correlation, a dark link did not exist in the period just before.
 plot_event <- function(event, type) {
-  graphs <- lapply(event_links[[event]], function(l) links_graph(l[l$network == type, ]))
-  classes <- CLASS_COLORS[names(CLASS_COLORS) %in% asset_class(V(graphs$before)$name)]
-  png(file.path(OUTPUT, paste0(type, "_", event, ".png")), width = 2800, height = 1400, res = 170)
-  par(mfrow = c(1, 2), mar = c(1, 1, 3, 1))
-  for (period in names(graphs)) {
-    graph <- graphs[[period]]
-    set.seed(42)
-    plot_network(graph, paste(type, "- 120 days", period, event), asset_colors(V(graph)$name),
-                 layout_with_kk(graph, weights = NA), if (period == "before") classes)
+  networks <- lapply(event_links[[event]], function(l) l[l$network == type, ])
+  assets <- sort(unique(c(networks$before$from, networks$before$to)))
+  classes <- CLASS_COLORS[names(CLASS_COLORS) %in% asset_class(assets)]
+
+  # places computed on the links of the three periods together
+  all_links <- unique(do.call(rbind, networks)[, c("from", "to")])
+  set.seed(42)
+  places <- layout_with_kk(graph_from_data_frame(all_links, directed = FALSE, vertices = assets))
+
+  png(file.path(OUTPUT, paste0(type, "_", event, ".png")), width = 4500, height = 2000, res = 170)
+  par(mfrow = c(1, 3), mar = c(1, 1, 4, 1), cex = 1)
+  for (period in PERIODS) {
+    links <- networks[[period]]
+    graph <- graph_from_data_frame(links[, c("from", "to")], directed = FALSE, vertices = assets)
+    is_new <- rep(FALSE, nrow(links))
+    if (period != "before") {
+      is_new <- !link_names(links) %in% link_names(networks[[match(period, PERIODS) - 1]])
+    }
+    dates <- format(range(event_windows[[event]][[period]]$Date), "%d/%m/%Y")
+    title <- sprintf("%s %s %s\n%s - %s, mean distance %.2f", type, period, event, dates[1], dates[2],
+                     mean(links$distance))
+    plot_network(graph, title, asset_colors(assets), places, if (period == "before") classes,
+                 edge_color = ifelse(is_new, "#3a3936", "#c9c8c3"),
+                 edge_width = 0.5 + 4 * pmax(1 - links$distance^2 / 2, 0))
+    if (period != "before") {
+      legend("bottomleft", legend = c("new link", "link kept"), col = c("#3a3936", "#c9c8c3"), lwd = 4, bty = "n")
+    }
   }
   dev.off()
 }
