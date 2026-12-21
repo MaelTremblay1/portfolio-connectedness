@@ -93,6 +93,7 @@ Both notebooks keep their outputs, so they can be read on GitHub without running
 |---|---|
 | `data.py` | Downloads 5 years of prices from Yahoo Finance as CSV files |
 | `data_long.py` | Downloads the full history from 2014 and checks its quality |
+| `data_universe.py` | Downloads the 50-asset universe (from 2002) and builds one table of prices in USD |
 | `data_volatility.py` | Downloads implied volatility indices (VIX, VIX3M, OVX, GVZ) |
 | `data_loading.py` | Loads the CSV files into one table of USD closing prices |
 | `metrics.py` | Computes return, volatility, drawdown, Sharpe, Sortino, Calmar and effective number of assets |
@@ -119,6 +120,7 @@ Data files and large results are not stored in this repository.
 pip install -r requirements.txt
 python data.py        # 5 years of prices
 python data_long.py   # optional: full history from 2014
+python data_universe.py   # optional: 50-asset universe from 2002
 ```
 
 Then run `analysis.ipynb`. The results differ slightly depending on the download date.

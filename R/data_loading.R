@@ -17,11 +17,18 @@ CURRENCIES <- c(
 # Asset class of each asset, used to color the network graphs
 ASSET_CLASSES <- list(
   Equity = c("S&P_500", "DowJones", "Russell2000", "Nasdaq100Future", "CAC_40", "EuroStoxx50",
-             "DAX", "FTSE100", "IBEX35", "FTSEMIB", "AEX", "SMI"),
-  Bond = c("EurozoneGovBond", "GermanyGovBond"),
-  Currency = c("EuroFX", "BritishPound", "JapaneseYen", "SwissFranc", "CanadianDollar")
+             "DAX", "FTSE100", "IBEX35", "FTSEMIB", "AEX", "SMI",
+             # 50-asset universe: countries, stocks and sector ETFs
+             "Japan", "China", "Brazil", "Apple", "ExxonMobil", "JohnsonJohnson", "NovoNordisk", "Walmart",
+             "Verizon", "LockheedMartin", "NextEra", "LVMH", "DeutscheBank", "USFinancials", "USRegionalBanks",
+             "EuropeBanks", "USRealEstate", "GoldMiners", "USHomebuilders"),
+  Bond = c("EurozoneGovBond", "GermanyGovBond", "USTreasury1_3Y", "USTreasury20Y", "USInflationLinked",
+           "USMunicipal", "USInvestmentGrade", "USHighYield", "EmergingGovBond"),
+  Currency = c("EuroFX", "BritishPound", "JapaneseYen", "SwissFranc", "CanadianDollar"),
+  Crypto = c("Bitcoin", "Ether", "XRP", "Litecoin")
 )
-CLASS_COLORS <- c(Equity = "#2a78d6", Commodity = "#eb6834", Bond = "#1baf7a", Currency = "#eda100")
+CLASS_COLORS <- c(Equity = "#2a78d6", Commodity = "#eb6834", Bond = "#1baf7a", Currency = "#eda100",
+                  Crypto = "#8e5bd0")
 
 asset_colors <- function(assets) {
   classes <- rep("Commodity", length(assets))
@@ -92,6 +99,15 @@ load_prices <- function(folder = FOLDER, start = NULL, excluded = character()) {
 # Aluminum: prices frozen in 2018-2019. WTI: negative price on 2020-04-20 (Brent is kept).
 load_long_prices <- function() {
   load_prices(file.path(FOLDER, "long_history"), "2014-05-06", c("Aluminum", "Crude_Oil_WTI"))
+}
+
+# Prices in USD of the 50-asset universe, built by data_universe.py.
+# Only the assets that already have a price at the start date are kept (see data_loading.py).
+load_universe_prices <- function(start = "2017-11-09") {
+  prices <- read.csv(file.path(FOLDER, "universe_50", "prices_usd.csv"), check.names = FALSE)
+  prices$Date <- as.Date(prices$Date)
+  prices <- prices[prices$Date >= as.Date(start), ]
+  prices[, !is.na(unlist(prices[1, ]))]
 }
 
 compute_returns <- function(prices) {
