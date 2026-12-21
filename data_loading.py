@@ -46,6 +46,16 @@ def load_long_prices():
     return load_prices(FOLDER / "long_history", "2014-05-06", ("Aluminum", "Crude_Oil_WTI"))
 
 
+def load_universe_prices(start="2017-11-09"):
+    """Return the prices in USD of the 50-asset universe (built by data_universe.py).
+
+    Only the assets that already have a price at the start date are kept:
+    2002-01-02: 29 assets, 2008-01-02: 45 assets (before Lehman), 2017-11-09: 50 assets (with crypto).
+    """
+    prices = pd.read_csv(FOLDER / "universe_50" / "prices_usd.csv", index_col=0, parse_dates=True).loc[start:]
+    return prices.loc[:, prices.iloc[0].notna()]
+
+
 def prepare_data(prices, window=120):
     """Return prices without missing values, returns and the backtest dates."""
     complete_prices = prices.dropna()
