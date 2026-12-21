@@ -1,0 +1,10 @@
+event,horizon,assets,significant,expected,share_of_normal_dates_with_as_many,normal_dates,significant_standard_test,median_CAR
+Lehman,1,45,17,2.2,0.0073,4262,19,-0.023
+SVB,1,50,10,2.5,0.0391,1866,8,-0.0018
+Covid,1,50,23,2.5,0.0038,1866,22,-0.0173
+Lehman,5,45,5,2.2,0.1388,4258,8,0.009
+SVB,5,50,8,2.5,0.0763,1862,6,0.006
+Covid,5,50,32,2.5,0.0,1862,35,-0.095
+Lehman,20,45,28,2.2,0.0,4243,30,-0.2123
+SVB,20,50,7,2.5,0.0899,1847,8,0.05
+Covid,20,50,40,2.5,0.0,1847,43,-0.2573

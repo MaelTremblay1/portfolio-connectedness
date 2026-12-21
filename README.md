@@ -89,6 +89,8 @@ Both notebooks keep their outputs, so they can be read on GitHub without running
 
 The strategies tested from 2002, with assets that enter over time, are in [results/growing_universe.md](results/growing_universe.md).
 
+The event study on the Lehman failure, compared with SVB and Covid, is in [results/event_study.md](results/event_study.md).
+
 ### Project structure
 
 | File | Role |
@@ -100,6 +102,7 @@ The strategies tested from 2002, with assets that enter over time, are in [resul
 | `data_loading.py` | Loads the CSV files into one table of USD closing prices |
 | `metrics.py` | Computes return, volatility, drawdown, Sharpe, Sortino, Calmar and effective number of assets |
 | `plots.py` | Plots the portfolio value curves |
+| `event_study.py` | Abnormal returns of each asset after Lehman, SVB and the Covid crash, with a test against ordinary dates |
 | `strategies/same_weight.py` | Equal weights, bought once and never rebalanced |
 | `strategies/eigen.py` | Daily rebalancing on the eigenvectors of the rolling correlation matrix |
 | `strategies/eigen_markowitz.py` | Weekly rebalancing on the eigenvectors of the correlation matrix: first eigenvector plus restricted Markowitz portfolios, allocated by a mean-variance optimiser |
@@ -125,6 +128,7 @@ python data.py        # 5 years of prices
 python data_long.py   # optional: full history from 2014
 python data_universe.py   # optional: 50-asset universe from 2002
 python -m strategies.dynamic_universe   # optional: strategies on this universe, assets enter over time
+python event_study.py   # optional: Lehman, SVB and Covid event study
 ```
 
 Then run `analysis.ipynb`. The results differ slightly depending on the download date.
