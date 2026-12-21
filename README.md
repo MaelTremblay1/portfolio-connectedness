@@ -103,6 +103,7 @@ Both notebooks keep their outputs, so they can be read on GitHub without running
 | `strategies/eigen_markowitz.py` | Weekly rebalancing on the eigenvectors of the correlation matrix: first eigenvector plus restricted Markowitz portfolios, allocated by a mean-variance optimiser |
 | `strategies/betweenness.py` | Weekly rebalancing: excludes the most central assets of the minimum spanning tree, equal weights on the others |
 | `strategies/markowitz.py` | Weekly rebalancing: long-only mean-variance optimisation on all assets |
+| `strategies/dynamic_universe.py` | Same strategies from 2002 on a growing universe: each asset enters when it has 120 daily returns |
 | `strategies/regime_strategie.py` | Regime-based strategy (calm or stress), in progress, and transaction volumes |
 | `R/data_loading.R` | Loads the same USD prices in R |
 | `R/01_connectedness.R` | VAR, TVP-VAR and DCC-GARCH connectedness with the `ConnectednessApproach` package |
@@ -121,6 +122,7 @@ pip install -r requirements.txt
 python data.py        # 5 years of prices
 python data_long.py   # optional: full history from 2014
 python data_universe.py   # optional: 50-asset universe from 2002
+python -m strategies.dynamic_universe   # optional: strategies on this universe, assets enter over time
 ```
 
 Then run `analysis.ipynb`. The results differ slightly depending on the download date.
