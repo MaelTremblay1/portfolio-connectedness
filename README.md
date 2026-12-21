@@ -91,6 +91,8 @@ The strategies tested from 2002, with assets that enter over time, are in [resul
 
 The event study on the Lehman failure, compared with SVB and Covid, is in [results/event_study.md](results/event_study.md).
 
+How the shocks of these three events spread between assets is in [results/shock_transmission.md](results/shock_transmission.md).
+
 ### Project structure
 
 | File | Role |
@@ -103,6 +105,7 @@ The event study on the Lehman failure, compared with SVB and Covid, is in [resul
 | `metrics.py` | Computes return, volatility, drawdown, Sharpe, Sortino, Calmar and effective number of assets |
 | `plots.py` | Plots the portfolio value curves |
 | `event_study.py` | Abnormal returns of each asset after Lehman, SVB and the Covid crash, with a test against ordinary dates |
+| `shock_transmission.py` | How the same three shocks spread: order, volatility transmission between groups, and change of the links |
 | `strategies/same_weight.py` | Equal weights, bought once and never rebalanced |
 | `strategies/eigen.py` | Daily rebalancing on the eigenvectors of the rolling correlation matrix |
 | `strategies/eigen_markowitz.py` | Weekly rebalancing on the eigenvectors of the correlation matrix: first eigenvector plus restricted Markowitz portfolios, allocated by a mean-variance optimiser |
@@ -131,6 +134,7 @@ python data_long.py   # optional: full history from 2014
 python data_universe.py   # optional: 50-asset universe from 2002
 python -m strategies.dynamic_universe   # optional: strategies on this universe, assets enter over time
 python event_study.py   # optional: Lehman, SVB and Covid event study
+python shock_transmission.py   # optional: how the shocks of the three events spread
 ```
 
 Then run `analysis.ipynb`. The results differ slightly depending on the download date.

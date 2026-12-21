@@ -1,0 +1,181 @@
+event,group,days,change,score,day_of_low
+Lehman,US banks,1,-0.0974,-2.8431,49
+Lehman,US stocks,1,-0.0471,-3.1511,49
+Lehman,Foreign stocks,1,-0.0483,-3.0811,49
+Lehman,European bank,1,-0.0618,-2.3494,50
+Lehman,Corporate bonds,1,-0.0074,-1.7957,11
+Lehman,US Treasuries,1,0.0198,5.2804,7
+Lehman,Precious metals,1,0.0308,1.2745,44
+Lehman,Copper and gas,1,-0.0034,-0.168,59
+Lehman,Agriculture,1,0.0014,0.1055,59
+Lehman,Currencies,1,0.0076,1.3602,50
+Lehman,US banks,5,0.0683,0.8916,49
+Lehman,US stocks,5,0.0027,0.0807,49
+Lehman,Foreign stocks,5,0.0068,0.194,49
+Lehman,European bank,5,0.0055,0.0936,50
+Lehman,Corporate bonds,5,-0.0728,-7.8999,11
+Lehman,US Treasuries,5,-0.0043,-0.5187,7
+Lehman,Precious metals,5,0.1452,2.6842,44
+Lehman,Copper and gas,5,0.009,0.202,59
+Lehman,Agriculture,5,-0.0113,-0.3767,59
+Lehman,Currencies,5,0.0202,1.611,50
+Lehman,US banks,10,0.021,0.1942,49
+Lehman,US stocks,10,-0.0307,-0.649,49
+Lehman,Foreign stocks,10,-0.0218,-0.4401,49
+Lehman,European bank,10,-0.0279,-0.3354,50
+Lehman,Corporate bonds,10,-0.1003,-7.6962,11
+Lehman,US Treasuries,10,-0.0006,-0.0531,7
+Lehman,Precious metals,10,0.2073,2.7106,44
+Lehman,Copper and gas,10,-0.0111,-0.1765,59
+Lehman,Agriculture,10,0.0078,0.1833,59
+Lehman,Currencies,10,0.0307,1.7291,50
+Lehman,US banks,20,-0.2792,-1.8224,49
+Lehman,US stocks,20,-0.2816,-4.2094,49
+Lehman,Foreign stocks,20,-0.3341,-4.7657,49
+Lehman,European bank,20,-0.4926,-4.1859,50
+Lehman,Corporate bonds,20,-0.1795,-9.7446,11
+Lehman,US Treasuries,20,0.0138,0.8229,7
+Lehman,Precious metals,20,0.0551,0.509,44
+Lehman,Copper and gas,20,-0.2242,-2.5131,59
+Lehman,Agriculture,20,-0.1554,-2.5875,59
+Lehman,Currencies,20,-0.0032,-0.1274,50
+Lehman,US banks,40,-0.3212,-1.4825,49
+Lehman,US stocks,40,-0.2562,-2.7082,49
+Lehman,Foreign stocks,40,-0.2537,-2.559,49
+Lehman,European bank,40,-0.5368,-3.2253,50
+Lehman,Corporate bonds,40,-0.0894,-3.4296,11
+Lehman,US Treasuries,40,0.0095,0.3991,7
+Lehman,Precious metals,40,-0.0466,-0.3044,44
+Lehman,Copper and gas,40,-0.296,-2.346,59
+Lehman,Agriculture,40,-0.1957,-2.3039,59
+Lehman,Currencies,40,-0.0442,-1.245,50
+Lehman,US banks,60,-0.3475,-1.3094,49
+Lehman,US stocks,60,-0.2732,-2.3581,49
+Lehman,Foreign stocks,60,-0.3,-2.4707,49
+Lehman,European bank,60,-0.559,-2.7423,50
+Lehman,Corporate bonds,60,-0.0584,-1.83,11
+Lehman,US Treasuries,60,0.0995,3.4305,7
+Lehman,Precious metals,60,-0.0239,-0.1273,44
+Lehman,Copper and gas,60,-0.3996,-2.5862,59
+Lehman,Agriculture,60,-0.2219,-2.1323,59
+Lehman,Currencies,60,-0.0433,-0.9972,50
+SVB,US banks,1,-0.0182,-1.3046,6
+SVB,US stocks,1,-0.0145,-1.3639,2
+SVB,Foreign stocks,1,-0.0151,-2.0437,4
+SVB,European bank,1,-0.0704,-4.1106,11
+SVB,Corporate bonds,1,0.0143,2.362,3
+SVB,US Treasuries,1,0.02,3.446,54
+SVB,Precious metals,1,0.0176,1.5219,1
+SVB,Copper and gas,1,-0.0233,-0.7462,20
+SVB,Agriculture,1,-0.005,-0.7107,4
+SVB,Currencies,1,0.0109,2.0788,1
+SVB,US banks,5,-0.0456,-1.4633,6
+SVB,US stocks,5,0.0107,0.4511,2
+SVB,Foreign stocks,5,-0.022,-1.3326,4
+SVB,European bank,5,-0.1741,-4.5471,11
+SVB,Corporate bonds,5,0.0203,1.497,3
+SVB,US Treasuries,5,0.0225,1.7398,54
+SVB,Precious metals,5,0.0633,2.4444,1
+SVB,Copper and gas,5,-0.0258,-0.3697,20
+SVB,Agriculture,5,-0.0035,-0.2244,4
+SVB,Currencies,5,0.0163,1.3913,1
+SVB,US banks,10,-0.0708,-1.6069,6
+SVB,US stocks,10,0.0078,0.2311,2
+SVB,Foreign stocks,10,-0.0313,-1.3433,4
+SVB,European bank,10,-0.1645,-3.038,11
+SVB,Corporate bonds,10,0.0363,1.8895,3
+SVB,US Treasuries,10,0.0319,1.7428,54
+SVB,Precious metals,10,0.1217,3.3226,1
+SVB,Copper and gas,10,-0.066,-0.6679,20
+SVB,Agriculture,10,-0.0036,-0.1605,4
+SVB,Currencies,10,0.0339,2.05,1
+SVB,US banks,20,-0.0415,-0.6653,6
+SVB,US stocks,20,0.0476,1.0037,2
+SVB,Foreign stocks,20,0.0161,0.4877,4
+SVB,European bank,20,-0.1512,-1.9744,11
+SVB,Corporate bonds,20,0.0509,1.8759,3
+SVB,US Treasuries,20,0.0439,1.696,54
+SVB,Precious metals,20,0.1755,3.3888,1
+SVB,Copper and gas,20,-0.1084,-0.775,20
+SVB,Agriculture,20,0.0544,1.7308,4
+SVB,Currencies,20,0.0396,1.6945,1
+SVB,US banks,40,-0.0313,-0.3549,6
+SVB,US stocks,40,0.0556,0.8284,2
+SVB,Foreign stocks,40,0.0661,1.4166,4
+SVB,European bank,40,-0.1229,-1.135,11
+SVB,Corporate bonds,40,0.0374,0.9738,3
+SVB,US Treasuries,40,0.0282,0.7699,54
+SVB,Precious metals,40,0.1919,2.6205,1
+SVB,Copper and gas,40,-0.0924,-0.4675,20
+SVB,Agriculture,40,0.085,1.913,4
+SVB,Currencies,40,0.0432,1.3066,1
+SVB,US banks,60,-0.0223,-0.2065,6
+SVB,US stocks,60,0.0907,1.1033,2
+SVB,Foreign stocks,60,0.0897,1.5695,4
+SVB,European bank,60,-0.1185,-0.8932,11
+SVB,Corporate bonds,60,0.0268,0.5692,3
+SVB,US Treasuries,60,0.0106,0.2366,54
+SVB,Precious metals,60,0.1257,1.4019,1
+SVB,Copper and gas,60,-0.0777,-0.3209,20
+SVB,Agriculture,60,0.0691,1.2692,4
+SVB,Currencies,60,0.0176,0.4356,1
+Covid,US banks,1,-0.0325,-3.9841,21
+Covid,US stocks,1,-0.0335,-4.7868,21
+Covid,Foreign stocks,1,-0.0382,-4.4589,21
+Covid,European bank,1,-0.0569,-1.9029,16
+Covid,Corporate bonds,1,0.0002,0.0672,19
+Covid,US Treasuries,1,0.0083,2.0603,18
+Covid,Precious metals,1,0.0178,1.9808,18
+Covid,Copper and gas,1,-0.0253,-1.6166,21
+Covid,Agriculture,1,-0.0194,-3.135,45
+Covid,Currencies,1,-0.0001,-0.0251,20
+Covid,US banks,5,-0.1358,-7.4477,21
+Covid,US stocks,5,-0.1149,-7.3397,21
+Covid,Foreign stocks,5,-0.0875,-4.5657,21
+Covid,European bank,5,-0.1567,-2.3443,16
+Covid,Corporate bonds,5,0.0033,0.6453,19
+Covid,US Treasuries,5,0.0286,3.1746,18
+Covid,Precious metals,5,-0.0825,-4.1015,18
+Covid,Copper and gas,5,-0.0724,-2.0659,21
+Covid,Agriculture,5,-0.0519,-3.7438,45
+Covid,Currencies,5,0.012,1.7469,20
+Covid,US banks,10,-0.1696,-6.5766,21
+Covid,US stocks,10,-0.1095,-4.9444,21
+Covid,Foreign stocks,10,-0.1114,-4.1125,21
+Covid,European bank,10,-0.2598,-2.7486,16
+Covid,Corporate bonds,10,0.0218,3.0514,19
+Covid,US Treasuries,10,0.0707,5.562,18
+Covid,Precious metals,10,-0.0281,-0.9868,18
+Covid,Copper and gas,10,-0.0605,-1.2203,21
+Covid,Agriculture,10,-0.0789,-4.0212,45
+Covid,Currencies,10,0.0368,3.7781,20
+Covid,US banks,20,-0.3854,-10.5658,21
+Covid,US stocks,20,-0.3094,-9.8828,21
+Covid,Foreign stocks,20,-0.3027,-7.8979,21
+Covid,European bank,20,-0.4269,-3.1938,16
+Covid,Corporate bonds,20,-0.1877,-18.5547,19
+Covid,US Treasuries,20,0.0515,2.864,18
+Covid,Precious metals,20,-0.2224,-5.5277,18
+Covid,Copper and gas,20,-0.1587,-2.2633,21
+Covid,Agriculture,20,-0.1594,-5.7481,45
+Covid,Currencies,20,-0.0335,-2.4368,20
+Covid,US banks,40,-0.279,-5.4071,21
+Covid,US stocks,40,-0.1542,-3.4817,21
+Covid,Foreign stocks,40,-0.2111,-3.8943,21
+Covid,European bank,40,-0.3751,-1.9844,16
+Covid,Corporate bonds,40,-0.0096,-0.6679,19
+Covid,US Treasuries,40,0.0862,3.3865,18
+Covid,Precious metals,40,-0.0641,-1.1265,18
+Covid,Copper and gas,40,-0.0443,-0.4471,21
+Covid,Agriculture,40,-0.1868,-4.7625,45
+Covid,Currencies,40,0.0015,0.0786,20
+Covid,US banks,60,-0.2747,-4.3474,21
+Covid,US stocks,60,-0.115,-2.1205,21
+Covid,Foreign stocks,60,-0.209,-3.1483,21
+Covid,European bank,60,-0.3095,-1.3368,16
+Covid,Corporate bonds,60,-0.0112,-0.6407,19
+Covid,US Treasuries,60,0.0676,2.1693,18
+Covid,Precious metals,60,0.0012,0.0177,18
+Covid,Copper and gas,60,-0.061,-0.502,21
+Covid,Agriculture,60,-0.1605,-3.3406,45
+Covid,Currencies,60,-0.0053,-0.223,20
