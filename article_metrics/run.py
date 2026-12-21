@@ -1,6 +1,7 @@
 """Compute the metrics of the articles on the 50-asset universe, and save them as CSV files.
 
-From the project root (each line is independent, except the last one which needs the first):
+Extra packages: pip install -r article_metrics/requirements.txt
+From the project root (each line is independent, except the last one, which needs the first):
     python -m article_metrics.run connectedness
     python -m article_metrics.run hedging
     python -m article_metrics.run portfolios
