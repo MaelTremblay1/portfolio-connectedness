@@ -38,7 +38,8 @@ asset_colors <- function(assets) {
   CLASS_COLORS[classes]
 }
 
-plot_network <- function(graph, title, colors, layout, labels = NULL) {
+plot_network <- function(graph, title, colors, layout, labels = NULL,
+                         edge_color = "#b5b4af", edge_width = 1.5) {
   plot(graph,
        layout = layout,
        vertex.color = colors,
@@ -46,10 +47,11 @@ plot_network <- function(graph, title, colors, layout, labels = NULL) {
        vertex.size = 4.5,
        vertex.label.cex = 0.75,
        vertex.label.color = "#0b0b0b",
+       vertex.label.family = "sans",
        vertex.label.dist = 1,
        vertex.label.degree = -pi / 2,
-       edge.color = "#b5b4af",
-       edge.width = 1.5,
+       edge.color = edge_color,
+       edge.width = edge_width,
        asp = 0,      # use the full width of the figure
        margin = 0,
        main = title)
@@ -102,11 +104,13 @@ load_long_prices <- function() {
 }
 
 # Prices in USD of the 50-asset universe, built by data_universe.py.
-# Only the assets that already have a price at the start date are kept (see data_loading.py).
-load_universe_prices <- function(start = "2017-11-09") {
+# Only the assets that already have a price at the start date are kept (see data_loading.py),
+# unless all_assets = TRUE: the prices are then empty (NA) before the first price of an asset.
+load_universe_prices <- function(start = "2017-11-09", all_assets = FALSE) {
   prices <- read.csv(file.path(FOLDER, "universe_50", "prices_usd.csv"), check.names = FALSE)
   prices$Date <- as.Date(prices$Date)
   prices <- prices[prices$Date >= as.Date(start), ]
+  if (all_assets) return(prices)
   prices[, !is.na(unlist(prices[1, ]))]
 }
 

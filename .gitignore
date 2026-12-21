@@ -10,6 +10,7 @@ universe_50/
 TVP_VAR_SV/
 results_bv/
 results_connectedness.rds
+results_networks/
 results_tvpvar*.rds
 resultats_bv/
 
