@@ -109,6 +109,8 @@ Both notebooks keep their outputs, so they can be read on GitHub without running
 | `R/tvp_var_light.R` | Memory-light TVP-VAR connectedness |
 | `R/02_mst.R` | Minimum spanning tree and Louvain communities |
 | `R/03_pmfg.R` | Planar maximally filtered graph |
+| `R/networks.R` | Functions that build the MST and the PMFG |
+| `R/06_rolling_networks.R` | MST and PMFG on rolling 120-day windows since 2002, and before/after comparison of five events (WorldCom, Lehman, Covid, FTX, SVB) |
 | `R/04_tvp_var_sv.R` | TVP-VAR-SV on weekly realized variance of 5 assets |
 | `R/05_spillovers.R` | IRF, FEVD and spillovers from the TVP-VAR-SV results |
 

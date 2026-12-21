@@ -102,11 +102,13 @@ load_long_prices <- function() {
 }
 
 # Prices in USD of the 50-asset universe, built by data_universe.py.
-# Only the assets that already have a price at the start date are kept (see data_loading.py).
-load_universe_prices <- function(start = "2017-11-09") {
+# Only the assets that already have a price at the start date are kept (see data_loading.py),
+# unless all_assets = TRUE: the prices are then empty (NA) before the first price of an asset.
+load_universe_prices <- function(start = "2017-11-09", all_assets = FALSE) {
   prices <- read.csv(file.path(FOLDER, "universe_50", "prices_usd.csv"), check.names = FALSE)
   prices$Date <- as.Date(prices$Date)
   prices <- prices[prices$Date >= as.Date(start), ]
+  if (all_assets) return(prices)
   prices[, !is.na(unlist(prices[1, ]))]
 }
 
