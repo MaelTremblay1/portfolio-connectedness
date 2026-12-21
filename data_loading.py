@@ -16,16 +16,17 @@ def read_close(file):
     return pd.read_csv(file, skiprows=[1, 2], index_col=0, parse_dates=True)["Close"]
 
 
-def load_prices():
-    
+def load_prices(folder=FOLDER, start=None, excluded=()):
     """Return closing prices in USD: one column per asset, one row per date."""
     series = {}
-    for file in sorted(FOLDER.glob("*_Daily.csv")):
+    for file in sorted(Path(folder).glob("*_Daily.csv")):
         name = file.stem.removesuffix("_Daily")
+        if name in excluded:
+            continue
         close = read_close(file)
         if name in CURRENCIES:
             # convert to USD with the last known exchange rate at each date
-            fx = read_close(FOLDER / "FX" / f"{CURRENCIES[name]}USD_Daily.csv")
+            fx = read_close(Path(folder) / "FX" / f"{CURRENCIES[name]}USD_Daily.csv")
             close = close * fx.reindex(close.index, method="ffill")
         series[name] = close
 
@@ -33,7 +34,16 @@ def load_prices():
     prices.index.name = "Date"
     # stop at the last date on which every asset traded,
     # then holidays take the last known price
-    return prices.loc[:prices.dropna().index[-1]].ffill()
+    prices = prices.loc[:prices.dropna().index[-1]].ffill()
+    return prices.loc[start:].dropna() if start else prices
+
+
+def load_long_prices():
+    """Return the full Yahoo history from May 2014, without the two assets with unusable prices.
+
+    Aluminum: prices frozen in 2018-2019. WTI: negative price on 2020-04-20 (Brent is kept).
+    """
+    return load_prices(FOLDER / "long_history", "2014-05-06", ("Aluminum", "Crude_Oil_WTI"))
 
 
 def prepare_data(prices, window=120):

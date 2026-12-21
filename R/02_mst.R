@@ -46,7 +46,11 @@ mst_graph <- graph_from_data_frame(mst_edges, directed = FALSE)
 V(mst_graph)$name <- colnames(dist_matrix)[as.numeric(V(mst_graph)$name)]
 
 set.seed(42)   # same communities and same layout at each run
-communities <- cluster_louvain(mst_graph)
+# Louvain reads a large weight as a strong link, so it uses the correlation, not the distance:
+# d = sqrt(2 * (1 - rho)), so rho = 1 - d^2 / 2
+correlation_weight <- 1 - E(mst_graph)$weight^2 / 2
+stopifnot(all(correlation_weight > 0))   # Louvain needs positive weights
+communities <- cluster_louvain(mst_graph, weights = correlation_weight)
 V(mst_graph)$community <- membership(communities)
 print(split(V(mst_graph)$name, V(mst_graph)$community))
 

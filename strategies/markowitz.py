@@ -1,7 +1,7 @@
 import pandas as pd
 
 from data_loading import prepare_data
-from strategies.strategy_2a import markowitz, window_t
+from strategies.eigen_markowitz import markowitz, window_t
 
 
 def backtest_markowitz(prices, risk_aversion=10, rebalancing_step=5, floor=0.0, window_type="expanding",

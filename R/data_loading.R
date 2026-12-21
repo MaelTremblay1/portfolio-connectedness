@@ -59,12 +59,12 @@ read_close <- function(path) {
   df[order(df$Date), ]
 }
 
-read_asset <- function(path) {
+read_asset <- function(path, folder = FOLDER) {
   asset_name <- gsub("_Daily\\.csv$", "", basename(path))
   df <- read_close(path)
   if (asset_name %in% names(CURRENCIES)) {
     # convert to USD with the last known exchange rate at each date
-    fx <- read_close(file.path(FOLDER, "FX", paste0(CURRENCIES[[asset_name]], "USD_Daily.csv")))
+    fx <- read_close(file.path(folder, "FX", paste0(CURRENCIES[[asset_name]], "USD_Daily.csv")))
     position <- findInterval(as.numeric(df$Date), as.numeric(fx$Date))
     position[position == 0] <- NA
     df$Close <- df$Close * fx$Close[position]
@@ -73,9 +73,10 @@ read_asset <- function(path) {
 }
 
 # Closing prices in USD: one Date column, then one column per asset
-load_prices <- function() {
-  files <- list.files(FOLDER, pattern = "_Daily\\.csv$", full.names = TRUE)
-  prices <- map(files, read_asset) %>%
+load_prices <- function(folder = FOLDER, start = NULL, excluded = character()) {
+  files <- list.files(folder, pattern = "_Daily\\.csv$", full.names = TRUE)
+  files <- files[!gsub("_Daily\\.csv$", "", basename(files)) %in% excluded]
+  prices <- map(files, read_asset, folder = folder) %>%
     reduce(full_join, by = "Date") %>%
     arrange(Date)
 
@@ -83,7 +84,14 @@ load_prices <- function() {
   # then holidays take the last known price
   prices <- prices[seq_len(max(which(complete.cases(prices)))), ]
   prices[-1] <- lapply(prices[-1], na.locf, na.rm = FALSE)
+  if (!is.null(start)) prices <- prices[prices$Date >= as.Date(start), ]
   na.omit(prices)
+}
+
+# Full Yahoo history from May 2014, without the two assets with unusable prices.
+# Aluminum: prices frozen in 2018-2019. WTI: negative price on 2020-04-20 (Brent is kept).
+load_long_prices <- function() {
+  load_prices(file.path(FOLDER, "long_history"), "2014-05-06", c("Aluminum", "Crude_Oil_WTI"))
 }
 
 compute_returns <- function(prices) {

@@ -13,9 +13,7 @@ Research project at ESILV, supervised by Dr. Duc Thi Luu. *Work in progress: the
 
 ### 1. Markets become more linked during crises
 
-<img width="1134" height="566" alt="image" src="https://github.com/user-attachments/assets/dba39803-1fea-4d5a-bb2d-8b3250b2ed8f" />
-
-
+![Total connectedness index, 2014-2026](figures/tci_long_history.png)
 
 **What the chart shows:** the line is the *total connectedness index* (TCI). It measures, each day, how much of the risk of an asset comes from the other assets, on a scale from 0 to 100%. A high value means that a shock on one market spreads to many others.
 
@@ -26,7 +24,7 @@ Research project at ESILV, supervised by Dr. Duc Thi Luu. *Work in progress: the
 
 ### 2. Assets group naturally by type
 
-<img width="1116" height="542" alt="image" src="https://github.com/user-attachments/assets/94f2536a-bbfc-40e4-82d2-c1f5e559670b" />
+![Minimum spanning tree by asset class](figures/mst_asset_class.png)
 
 **What the chart shows:** each dot is an asset, coloured by type. Two assets are linked when their prices move together, and this map keeps only the strongest links (a *minimum spanning tree*).
 
@@ -88,8 +86,6 @@ Both notebooks keep their outputs, so they can be read on GitHub without running
 
 - `analysis.ipynb`: portfolio strategies and their comparison (Python)
 - `analysis_R.ipynb`: connectedness and networks (R)
-
-`deliverables.md` records every decision, problem and result of the project, with dates.
 
 ### Project structure
 

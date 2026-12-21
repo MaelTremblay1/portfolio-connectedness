@@ -198,5 +198,5 @@ for name, ticker in bonds_futures.items():
 #      such as WTI in April 2020).
 #   2. Choose a common period.
 #   3. Adapt data_loading.py and R/data_loading.R to this format.
-#   4. Rerun strategy 2a and equal weights, comparing rolling and expanding windows.
+#   4. Rerun Eigen-Markowitz and equal weights, comparing rolling and expanding windows.
 # ==============================================================================
