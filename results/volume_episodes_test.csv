@@ -1,0 +1,19 @@
+horizon,measure,group,periods,after_signal,ordinary,median_gap,quarters,t
+60,return,all,164,10.023,3.602,0.003,66,1.039
+60,return,price up at the signal,97,2.352,4.084,-0.109,51,-0.065
+60,return,price down at the signal,67,21.128,2.903,0.201,37,1.0
+60,volatility,all,164,1.121,1.013,-0.059,66,1.933
+60,volatility,price up at the signal,97,1.064,1.013,-0.077,51,0.632
+60,volatility,price down at the signal,67,1.203,1.013,-0.008,37,1.814
+60,fall_20,all,164,11.585,9.482,-0.244,66,0.406
+60,fall_20,price up at the signal,97,13.402,9.325,-0.751,51,0.965
+60,fall_20,price down at the signal,67,8.955,9.71,-0.169,37,-0.472
+120,return,all,163,13.203,7.939,0.6,66,0.639
+120,return,price up at the signal,96,1.249,8.934,-0.037,50,-1.559
+120,return,price down at the signal,67,30.331,6.514,3.264,37,1.233
+120,volatility,all,163,1.13,1.043,-0.037,66,1.546
+120,volatility,price up at the signal,96,1.083,1.043,-0.077,50,0.113
+120,volatility,price down at the signal,67,1.197,1.044,-0.001,37,1.94
+120,fall_20,all,163,22.086,14.852,-1.278,66,1.311
+120,fall_20,price up at the signal,96,26.042,14.713,-1.021,50,1.842
+120,fall_20,price down at the signal,67,16.418,15.052,-1.278,37,0.147
