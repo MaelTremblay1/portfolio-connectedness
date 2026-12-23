@@ -1,13 +1,44 @@
 import numpy as np
+import pandas as pd
 
 
-def compute_metrics(value, name, weights, risk_free_rate=0.0):
+def eigen_risk(weights, returns, window=120):
+    """Split the risk of a portfolio between the eigenvectors of the correlation matrix.
+
+    weights: one row per rebalancing date (weights or amounts), one column per asset.
+    returns: daily returns of the same assets. Only the last `window` days up to each date are used.
+
+    Return one row per date:
+    - "Risk on EV1": share of the portfolio variance that comes from the first eigenvector
+      (1 = the portfolio only follows the common movement of the assets)
+    - "Effective bets": number of independent movements that share the risk (Meucci, 2009),
+      from 1 to the number of assets. It is the exponential of the entropy of the shares.
+    """
+    results = {}
+    for date, row in weights.iterrows():
+        data = returns.loc[:date].iloc[-window:].dropna(axis=1)
+        w = row[data.columns].values / row.sum()
+        eigenvalues, eigenvectors = np.linalg.eigh(np.corrcoef(data.values.T))
+
+        # variance along each eigenvector: lambda_i * (exposure to eigenvector i) ** 2
+        exposures = eigenvectors.T @ (w * data.values.std(axis=0, ddof=1))
+        shares = np.clip(eigenvalues, 0, None) * exposures ** 2
+        shares = shares / shares.sum()
+        positive = shares[shares > 0]
+        results[date] = {"Risk on EV1": shares[-1],
+                         "Effective bets": np.exp(-(positive * np.log(positive)).sum())}
+    return pd.DataFrame.from_dict(results, orient="index")
+
+
+def compute_metrics(value, name, weights, risk_free_rate=0.0, returns=None):
     """Print and return the metrics of a portfolio value curve.
 
     weights: DataFrame with one column per asset and one row per date.
     risk_free_rate: annual rate.
+    returns: optional daily returns of the assets, to add the eigenvalue metrics (see eigen_risk).
     """
     dollars = lambda x: f"${x:,.0f}"
+    asset_returns = returns
     returns = value.pct_change().dropna()
 
     # annualized return: over the actual calendar length in years
@@ -52,7 +83,7 @@ def compute_metrics(value, name, weights, risk_free_rate=0.0):
     print(f"Effective assets      : {effective_assets:.1f} out of {weights.shape[1]}")
 
     # the criteria used to compare all the strategies
-    return {
+    results = {
         "Annualized return": annualized_return,
         "Annualized volatility": volatility,
         "Sharpe": sharpe,
@@ -61,5 +92,13 @@ def compute_metrics(value, name, weights, risk_free_rate=0.0):
         "Max drawdown": drawdown.min(),
         "Effective assets": effective_assets,
     }
+
+    # eigenvalue metrics, averaged over dates
+    if asset_returns is not None:
+        eigen_metrics = eigen_risk(weights, asset_returns).mean()
+        print(f"Risk on EV1           : {eigen_metrics['Risk on EV1']:.0%}")
+        print(f"Effective bets        : {eigen_metrics['Effective bets']:.1f}")
+        results.update(eigen_metrics)
+    return results
 
 # max gains 
