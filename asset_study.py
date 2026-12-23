@@ -2,7 +2,7 @@
 
 1. Price change of each asset after Lehman, SVB and Covid (same table as shock_transmission.py,
    with the 50 assets instead of the 10 groups).
-2. NET of each asset before and after each event, from the TVP-VAR on the volatility.
+2. NET of each asset before, during and after each event, from the TVP-VAR on the volatility.
 3. Volume of each asset compared with its own usual volume.
 
 It uses data after the events: it describes the crises, it is not a trading signal.
@@ -37,6 +37,7 @@ CLASSES = {
 ASSETS = [asset for assets in CLASSES.values() for asset in assets]
 DAYS = [1, 5, 10, 20, 40, 60]
 WINDOW = 60
+PERIODS = ["before", "during", "after"]
 # The TVP-VAR needs the same assets at all dates
 MODELS = {"29 assets": "2002-01-02", "50 assets": "2017-11-09"}
 
@@ -77,7 +78,11 @@ def connectedness(name):
 
 
 def net_around_events():
-    """Mean NET of each asset over the 60 days before and after each event, and its two main senders."""
+    """Mean NET of each asset before, during and after each event, and its two main senders during it.
+
+    Before: the 60 trading days before the event. During: the 60 days from the event.
+    After: the 60 following days.
+    """
     nets, senders = [], []
     for name in MODELS:
         dates, fevd, assets = connectedness(name)
@@ -86,9 +91,9 @@ def net_around_events():
             if dates[500 - 120] > pd.Timestamp(date) - pd.Timedelta(days=90):
                 continue        # the first 500 days are not used: the model is still learning
             t = dates.get_loc(pd.Timestamp(date))
-            for period, window in {"before": slice(t - WINDOW, t), "after": slice(t, t + WINDOW)}.items():
+            for period, start in zip(PERIODS, (t - WINDOW, t, t + WINDOW)):
                 nets.append(pd.DataFrame({"model": name, "event": event, "period": period,
-                                          "net": net.iloc[window].mean()}))
+                                          "net": net.iloc[start:start + WINDOW].mean()}))
             received = 100 * fevd[t:t + WINDOW].mean(axis=0)
             np.fill_diagonal(received, 0)
             for i, asset in enumerate(assets):
@@ -194,22 +199,22 @@ def plot_prices(changes, file):
 
 
 def plot_net(nets, file):
-    """NET before and after: same 29 assets for the three events, then the 50 assets."""
-    fig, axes = plt.subplots(1, 2, figsize=(13, 15), sharey=True, layout="constrained",
-                             gridspec_kw={"width_ratios": [6, 4]})
+    """NET before, during and after: same 29 assets for the three events, then the 50 assets."""
+    fig, axes = plt.subplots(1, 2, figsize=(15, 15), sharey=True, layout="constrained",
+                             gridspec_kw={"width_ratios": [9, 6]})
     for ax, (model, table) in zip(axes, nets.groupby("model", sort=False)):
         events = [event for event in EVENTS if event in table["event"].values]
-        columns = [(event, period) for event in events for period in ("before", "after")]
+        columns = [(event, period) for event in events for period in PERIODS]
         values = table.pivot(index="asset", columns=["event", "period"], values="net").reindex(ASSETS)[columns]
         image = heat_table(ax, values, values.map(lambda x: f"{x:+.0f}"), 60, ASSETS,
                            [f"{event}\n{period}" for event, period in columns], FALL_RISE.reversed(),
                            f"Model with {model}")
-        for j in range(2, len(columns), 2):
+        for j in range(3, len(columns), 3):
             ax.axvline(j - 0.5, color="#55534e", linewidth=1.2)
     separate_classes(axes, ASSETS)
     fig.colorbar(image, ax=axes, orientation="horizontal", shrink=0.45, aspect=40, extend="both",
                  label="NET (orange: sends more volatility than it receives, blue: receives more)")
-    fig.suptitle("Who sends and who receives volatility, 60 days before and after  (– : not in the model)",
+    fig.suptitle("Who sends and who receives volatility: 60 days before, first 60 days, next 60 days  (– : not in the model)",
                  x=0.01, ha="left")
     fig.savefig(file, dpi=150, bbox_inches="tight", pad_inches=0.2)
 

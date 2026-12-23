@@ -1,0 +1,5 @@
+compared with,dates,rank_correlation,t_statistic,rank_correlation_at_equal_past_volatility,t_statistic_at_equal_past_volatility
+next return,299,-0.003,-0.298,-0.003,-0.308
+size of the next return,299,0.043,3.919,0.018,1.545
+next volatility,299,0.149,13.074,0.064,5.608
+return of the same days,299,0.008,0.689,0.016,1.349
