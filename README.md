@@ -104,13 +104,14 @@ The comparison of the 11 largest US failures since 2002 is in [results/failures_
 | `data_universe.py` | Downloads the 50-asset universe (from 2002) and builds one table of prices in USD |
 | `data_volatility.py` | Downloads implied volatility indices (VIX, VIX3M, OVX, GVZ) |
 | `data_loading.py` | Loads the CSV files into one table of USD closing prices |
-| `metrics.py` | Computes return, volatility, drawdown, Sharpe, Sortino, Calmar and effective number of assets |
+| `metrics.py` | Computes return, volatility, drawdown, Sharpe, Sortino, Calmar, effective number of assets, and two eigenvalue metrics (risk on the first eigenvector, effective number of bets) |
 | `plots.py` | Plots the portfolio value curves |
 | `event_study.py` | Abnormal returns of each asset after Lehman, SVB and the Covid crash, with a test against ordinary dates |
 | `shock_transmission.py` | How the same three shocks spread: order, volatility transmission between groups, and change of the links |
 | `failures_study.py` | Event study on all the US failures of at least 40 billion dollars since 2002, compared with random dates |
 | `strategies/same_weight.py` | Equal weights, bought once and never rebalanced |
 | `strategies/eigen.py` | Daily rebalancing on the eigenvectors of the rolling correlation matrix |
+| `strategies/eigen_diversified.py` | Weekly rebalancing: lower weights on the assets that follow the first eigenvector |
 | `strategies/eigen_markowitz.py` | Weekly rebalancing on the eigenvectors of the correlation matrix: first eigenvector plus restricted Markowitz portfolios, allocated by a mean-variance optimiser |
 | `strategies/betweenness.py` | Weekly rebalancing: excludes the most central assets of the minimum spanning tree, equal weights on the others |
 | `strategies/markowitz.py` | Weekly rebalancing: long-only mean-variance optimisation on all assets |

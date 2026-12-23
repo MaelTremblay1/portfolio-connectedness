@@ -12,6 +12,7 @@ from data_loading import FOLDER
 from metrics import compute_metrics
 from strategies.betweenness import mst_betweenness, peripheral_assets
 from strategies.eigen import weight_t
+from strategies.eigen_diversified import diversified_weights
 from strategies.eigen_markowitz import markowitz, truncated_vector
 
 
@@ -69,6 +70,10 @@ def eigen_weights(rolling, moments, assets):
     # first eigenvector of the correlation matrix, rolling window
     _, vectors = np.linalg.eigh(rolling.corr().values)
     return weight_t(vectors[:, ::-1], 0)
+
+
+def eigen_diversified_weights(rolling, moments, assets):
+    return diversified_weights(rolling)
 
 
 def markowitz_weights(rolling, moments, assets, risk_aversion=10):
@@ -136,6 +141,7 @@ STRATEGIES = {
     "Equal weights (weekly)": (equal_weights, 5, {}),
     "Betweenness (exclude 20%)": (betweenness_weights, 5, {}),
     "Eigenvectors (1)": (eigen_weights, 1, {}),
+    "Eigen-diversified": (eigen_diversified_weights, 5, {}),
     "Markowitz (lambda = 10)": (markowitz_weights, 5, {"risk_aversion": 10}),
     "Markowitz (lambda = 20)": (markowitz_weights, 5, {"risk_aversion": 20}),
     "Eigen-Markowitz (lambda = 10)": (eigen_markowitz_weights, 5, {"risk_aversion": 10}),
@@ -145,9 +151,10 @@ STRATEGIES = {
 
 if __name__ == "__main__":
     prices = load_growing_prices()
+    returns = prices.pct_change(fill_method=None).iloc[1:]
     results = {}
     for name, (weight_function, step, parameters) in STRATEGIES.items():
         value, allocations, nb_assets = backtest_growing(prices, weight_function, step, **parameters)
-        results[name] = compute_metrics(value, name, allocations)
+        results[name] = compute_metrics(value, name, allocations, returns=returns)
     print(nb_assets[nb_assets.diff() != 0].to_string())     # dates on which assets enter
     print(pd.DataFrame(results).T.round(4).to_string())
