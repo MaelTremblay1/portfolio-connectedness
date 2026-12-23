@@ -95,6 +95,8 @@ How the shocks of these three events spread between assets is in [results/shock_
 
 The comparison of the 11 largest US failures since 2002 is in [results/failures_study.md](results/failures_study.md).
 
+The three crises asset by asset (prices, who sends volatility, volumes, safe havens) are in [results/asset_study.md](results/asset_study.md).
+
 ### Project structure
 
 | File | Role |
@@ -109,6 +111,8 @@ The comparison of the 11 largest US failures since 2002 is in [results/failures_
 | `event_study.py` | Abnormal returns of each asset after Lehman, SVB and the Covid crash, with a test against ordinary dates |
 | `shock_transmission.py` | How the same three shocks spread: order, volatility transmission between groups, and change of the links |
 | `failures_study.py` | Event study on all the US failures of at least 40 billion dollars since 2002, compared with random dates |
+| `asset_study.py` | Lehman, SVB and Covid for each of the 50 assets: price changes, NET before, during and after, and volume compared with its usual level |
+| `asset_profiles.py` | Safe havens and very volatile assets, and test of the volume as a signal |
 | `strategies/same_weight.py` | Equal weights, bought once and never rebalanced |
 | `strategies/eigen.py` | Daily rebalancing on the eigenvectors of the rolling correlation matrix |
 | `strategies/eigen_markowitz.py` | Weekly rebalancing on the eigenvectors of the correlation matrix: first eigenvector plus restricted Markowitz portfolios, allocated by a mean-variance optimiser |
@@ -139,6 +143,8 @@ python -m strategies.dynamic_universe   # optional: strategies on this universe,
 python event_study.py   # optional: Lehman, SVB and Covid event study
 python shock_transmission.py   # optional: how the shocks of the three events spread
 python failures_study.py   # optional: the largest US failures since 2002
+python asset_study.py   # optional: the three crises asset by asset (about 5 minutes the first time)
+python asset_profiles.py   # optional: safe havens, very volatile assets and test of the volume
 ```
 
 Then run `analysis.ipynb`. The results differ slightly depending on the download date.
