@@ -93,6 +93,8 @@ The event study on the Lehman failure, compared with SVB and Covid, is in [resul
 
 How the shocks of these three events spread between assets is in [results/shock_transmission.md](results/shock_transmission.md).
 
+The comparison of the 11 largest US failures since 2002 is in [results/failures_study.md](results/failures_study.md).
+
 ### Project structure
 
 | File | Role |
@@ -106,6 +108,7 @@ How the shocks of these three events spread between assets is in [results/shock_
 | `plots.py` | Plots the portfolio value curves |
 | `event_study.py` | Abnormal returns of each asset after Lehman, SVB and the Covid crash, with a test against ordinary dates |
 | `shock_transmission.py` | How the same three shocks spread: order, volatility transmission between groups, and change of the links |
+| `failures_study.py` | Event study on all the US failures of at least 40 billion dollars since 2002, compared with random dates |
 | `strategies/same_weight.py` | Equal weights, bought once and never rebalanced |
 | `strategies/eigen.py` | Daily rebalancing on the eigenvectors of the rolling correlation matrix |
 | `strategies/eigen_markowitz.py` | Weekly rebalancing on the eigenvectors of the correlation matrix: first eigenvector plus restricted Markowitz portfolios, allocated by a mean-variance optimiser |
@@ -135,6 +138,7 @@ python data_universe.py   # optional: 50-asset universe from 2002
 python -m strategies.dynamic_universe   # optional: strategies on this universe, assets enter over time
 python event_study.py   # optional: Lehman, SVB and Covid event study
 python shock_transmission.py   # optional: how the shocks of the three events spread
+python failures_study.py   # optional: the largest US failures since 2002
 ```
 
 Then run `analysis.ipynb`. The results differ slightly depending on the download date.
