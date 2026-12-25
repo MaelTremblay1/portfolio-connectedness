@@ -14,6 +14,7 @@ from strategies.betweenness import mst_betweenness, peripheral_assets
 from strategies.eigen import weight_t
 from strategies.eigen_diversified import diversified_weights
 from strategies.eigen_markowitz import markowitz, truncated_vector
+from strategies.hierarchical import hrp_weights, nco_weights
 
 
 def load_growing_prices(file=FOLDER / "universe_50" / "prices_usd.csv", start="2002-01-02"):
@@ -101,6 +102,21 @@ def eigen_markowitz_weights(rolling, moments, assets, risk_aversion=10, nb_eigen
     return shares @ portfolios
 
 
+def hierarchical_risk_parity_weights(rolling, moments, assets):
+    return hrp_weights(rolling.cov().values)
+
+
+def nco_minimum_variance_weights(rolling, moments, assets):
+    # same data as HRP, no expected return
+    return nco_weights(np.zeros(len(assets)), rolling.cov().values * 252, 1)
+
+
+def nco_markowitz_weights(rolling, moments, assets, risk_aversion=10):
+    # same data as Markowitz and Eigen-Markowitz: all the data up to t
+    mu, sigma = moments.get(assets)
+    return nco_weights(mu * 252, sigma * 252, risk_aversion)
+
+
 def backtest_growing(prices, weight_function, rebalancing_step=5, amount=100000, window=120, **parameters):
     """Return the portfolio value, the amount in each asset at each rebalancing,
     and the number of assets available at each rebalancing."""
@@ -146,6 +162,9 @@ STRATEGIES = {
     "Markowitz (lambda = 20)": (markowitz_weights, 5, {"risk_aversion": 20}),
     "Eigen-Markowitz (lambda = 10)": (eigen_markowitz_weights, 5, {"risk_aversion": 10}),
     "Eigen-Markowitz (lambda = 20)": (eigen_markowitz_weights, 5, {"risk_aversion": 20}),
+    "HRP": (hierarchical_risk_parity_weights, 5, {}),
+    "NCO (minimum variance)": (nco_minimum_variance_weights, 5, {}),
+    "NCO-Markowitz (lambda = 10)": (nco_markowitz_weights, 5, {"risk_aversion": 10}),
 }
 
 
