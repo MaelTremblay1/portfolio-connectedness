@@ -6,7 +6,7 @@ Before turning a method into a strategy, this study asks where it sends the mone
 
 ## In short
 
-- **The methods agree on what to avoid more than on what to buy.** Four methods or more avoid the S&P 500, US financials, the Euro Stoxx 50, European banks, Brazil and Ether.
+- **The methods agree on what to avoid more than on what to buy.** Four methods or more avoid the S&P 500, US financials, US regional banks, European banks, the Euro Stoxx 50 and US homebuilders.
 - **Five assets are favoured by four methods or more:** live cattle, US Treasuries 1-3Y, US municipal bonds, euro area government bonds and natural gas. With methods that have nothing in common, there would be about one.
 - **What they share is a weak link with the common movement of the markets**, not a high return.
 - The group protects in bad months, but earns less in normal ones.
