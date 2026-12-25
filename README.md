@@ -91,6 +91,8 @@ The strategies tested from 2002, with assets that enter over time, are in [resul
 
 HRP, NCO and the Deflated Sharpe Ratio, which counts the number of strategies tried, are in [results/strategy_tests.md](results/strategy_tests.md), with their references.
 
+Which assets the methods point to, and why, is in [results/asset_consensus.md](results/asset_consensus.md).
+
 The event study on the Lehman failure, compared with SVB and Covid, is in [results/event_study.md](results/event_study.md).
 
 How the shocks of these three events spread between assets is in [results/shock_transmission.md](results/shock_transmission.md).
@@ -130,6 +132,7 @@ What happens before, during and after a high volume is in [results/volume_effect
 | `strategies/dynamic_universe.py` | Same strategies from 2002 on a growing universe: each asset enters when it has 120 daily returns |
 | `strategies/hierarchical.py` | HRP and NCO: group the assets that move together, then choose the weights |
 | `strategy_tests.py` | All the strategies on the growing universe, with the Deflated Sharpe Ratio and a test against equal weights |
+| `asset_consensus.py` | Assets favoured or avoided by six methods, why, and whether the methods agree |
 | `strategies/regime_strategie.py` | Regime-based strategy (calm or stress), in progress, and transaction volumes |
 | `R/data_loading.R` | Loads the same USD prices in R |
 | `R/01_connectedness.R` | VAR, TVP-VAR and DCC-GARCH connectedness with the `ConnectednessApproach` package |
@@ -152,6 +155,7 @@ python data_long.py   # optional: full history from 2014
 python data_universe.py   # optional: 50-asset universe from 2002
 python -m strategies.dynamic_universe   # optional: strategies on this universe, assets enter over time
 python strategy_tests.py   # optional: HRP, NCO and Deflated Sharpe Ratio (about 2 minutes)
+python asset_consensus.py   # optional: assets favoured by each method, needs `python -m article_metrics.run connectedness`
 python event_study.py   # optional: Lehman, SVB and Covid event study
 python shock_transmission.py   # optional: how the shocks of the three events spread
 python failures_study.py   # optional: the largest US failures since 2002

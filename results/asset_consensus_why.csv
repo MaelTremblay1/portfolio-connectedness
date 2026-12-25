@@ -1,0 +1,7 @@
+,Volatility,Correlation with the common movement,Past return
+HRP,-0.86,-0.34,-0.43
+NCO (minimum variance),-0.28,-0.21,-0.17
+NCO-Markowitz,-0.07,-0.31,0.32
+Eigen-diversified,-0.09,-1.0,0.05
+Network (not central),0.21,-0.24,0.14
+Volatility (receives),0.15,-0.43,0.21
