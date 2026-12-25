@@ -1,0 +1,7 @@
+,HRP,NCO (minimum variance),NCO-Markowitz,Eigen-diversified,Network (not central),Volatility (receives)
+HRP,1.0,0.35,0.19,0.32,-0.06,0.07
+NCO (minimum variance),0.35,1.0,0.23,0.21,0.12,0.12
+NCO-Markowitz,0.19,0.23,1.0,0.31,0.16,0.23
+Eigen-diversified,0.32,0.21,0.31,1.0,0.24,0.44
+Network (not central),-0.06,0.12,0.16,0.24,1.0,0.4
+Volatility (receives),0.07,0.12,0.23,0.44,0.4,1.0

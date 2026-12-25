@@ -1,5 +1,6 @@
 import numpy as np
 import pandas as pd
+from scipy.stats import kurtosis, norm, skew
 
 
 def eigen_risk(weights, returns, window=120):
@@ -28,6 +29,30 @@ def eigen_risk(weights, returns, window=120):
         results[date] = {"Risk on EV1": shares[-1],
                          "Effective bets": np.exp(-(positive * np.log(positive)).sum())}
     return pd.DataFrame.from_dict(results, orient="index")
+
+
+def expected_best_sharpe(sharpe_ratios, nb_trials):
+    """Best Sharpe ratio expected by luck alone when `nb_trials` strategies without skill are tested.
+
+    sharpe_ratios: Sharpe ratios of the strategies tested. The result has the same frequency
+    (daily in, daily out). Bailey and Lopez de Prado (2014).
+    """
+    euler = np.euler_gamma
+    best = (1 - euler) * norm.ppf(1 - 1 / nb_trials) + euler * norm.ppf(1 - 1 / (nb_trials * np.e))
+    return np.std(sharpe_ratios, ddof=1) * best
+
+
+def deflated_sharpe(returns, sharpe_ratios, nb_trials):
+    """Probability that the true Sharpe ratio is above the best one expected by luck.
+
+    returns: daily returns of the strategy, above the risk-free rate.
+    sharpe_ratios: daily Sharpe ratios (not annualized) of all the strategies tested.
+    Fat tails and negative skewness make the Sharpe ratio less reliable, and lower the result.
+    """
+    sharpe = returns.mean() / returns.std()
+    threshold = expected_best_sharpe(sharpe_ratios, nb_trials)
+    uncertainty = 1 - skew(returns) * sharpe + (kurtosis(returns, fisher=False) - 1) / 4 * sharpe ** 2
+    return norm.cdf((sharpe - threshold) * np.sqrt((len(returns) - 1) / uncertainty))
 
 
 def compute_metrics(value, name, weights, risk_free_rate=0.0, returns=None):
